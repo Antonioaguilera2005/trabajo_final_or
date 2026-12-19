@@ -2,7 +2,7 @@
 
 Implementación computacional del ejemplo propio asociado al estudio de Irawan, Salhi, Jones, Dai y Liu (2024), *A dry port hub-and-spoke network design: An optimization model, solution method, and application*, Computers & Operations Research 167, 106646, DOI 10.1016/j.cor.2024.106646.
 
-Los datos son ficticios y las unidades monetarias y de CO₂ abstractas. Se implementa el MILP de dos etapas y se ejecutan experimentos A–F del encargo. No se reproduce Tianjin ni se implementan HGA o ARIMA. El informe y el artículo originales son documentos privados y no se incluyen en esta carpeta ni en el ZIP de entrega.
+Los datos son ficticios y las unidades monetarias y de CO₂ abstractas. Se implementa el MILP de dos etapas y se ejecutan experimentos A–F del encargo. No se reproduce Tianjin ni se implementan HGA o ARIMA. El [informe de entrega](Proyecto_Final_Optimizacion_en_Redes_Entrega.pdf) está disponible en el repositorio como archivo separado del ZIP de código. El artículo original y las versiones privadas del informe no se incluyen.
 
 ## Ejecutar ahora en VS Code (este ordenador)
 

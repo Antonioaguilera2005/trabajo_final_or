@@ -6,6 +6,7 @@ __pycache__/
 *.pyc
 *articulo*.pdf
 *Proyecto_Final*.pdf
+!/Proyecto_Final_Optimizacion_en_Redes_Entrega.pdf
 *.zip
 !entrega_codigo.zip
 .local/
