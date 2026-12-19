@@ -85,7 +85,7 @@ Resultados confirmados:
 
 Los benchmarks analíticos solo viven en `tests/test_model.py`: nunca se usan para producir las soluciones. La malla de sensibilidad recalcula Pareto y distingue comparación PP–HH de decisiones globales. La exactitud del frente base usa la enumeración y los óptimos simultáneos; no se extrapola a redes continuas genéricas. El registro actualizado de pruebas está en `results/pytest_results.json` y en los textos para el informe.
 
-## Demo HTML y figuras
+## Presentación científica HTML y figuras
 
 Abrir directamente `docs/index.html` en Chrome, Edge o Firefox. Funciona con `file://`: `data.js` asigna JSON a una variable global, sin fetch, CDN, backend o llamadas de red. El enlace al repositorio es opcional; la demo no necesita abrirlo.
 
@@ -97,7 +97,27 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Abrir `http://localhost:8000`. Con el entorno portátil usar `.\.tools\python\python.exe -m http.server 8000 --bind 127.0.0.1 --directory docs`. Terminar con Ctrl+C.
 
-Recorrido: PP → Ver HP → ε=430 y λ=8 → Corregir (5) → HP queda infactible → Ver HH → Incertidumbre y exceso. Los controles de reglas consultan resultados MILP. Los controles λ/ε calculan decisiones en los pares exactos verificados; los deslizadores continuos de sensibilidad aplican solo la fórmula PP–HH. El promedio de flujos se identifica explícitamente y no se trata como un tercer escenario. Los puntos eficientes no se unen por segmentos de supuestas soluciones factibles.
+La interfaz es una historia continua de diez escenas: problema → literatura → dos etapas → objetivos → restricciones estratégicas → operación → método/resultados del artículo → instancia propia → Pareto/elección → incertidumbre y cierre. El reparto es 0–2 min literatura/contexto, 2–7 min modelo y paper, 7–10 min aplicación propia. Ver `GUION_PRESENTACION.md` para los dos ponentes.
+
+Usar Anterior/Siguiente, flechas, RePág/AvPág o el selector de escenas. «Presentar» o F solicita pantalla completa (Esc sale). Las flechas mantienen su comportamiento normal en selectores y entradas; no hay avance por temporizador. «Notas» muestra las notas de orador, ocultas inicialmente. La página sigue siendo desplazable en pantallas bajas; las fórmulas completas y la sensibilidad están en detalles para preguntas.
+
+**Estado inicial y restablecimiento:** PP explorada, (5) publicada, ψ=2, demanda ≥, escenario bajo, λ=5, ε=435, q=0,5, K=110; ambas recomendaciones son PP. Pulsar «Restablecer ejemplo» en escena 8 o R fuera de una entrada devuelve exactamente ese estado. Explorar HP no modifica las preferencias. Si una regla vuelve infactible el diseño explorado, se conserva su nombre y se explica el motivo; no se muestran flujos ficticios ni se cambia a otro diseño silenciosamente.
+
+Recorrido interactivo final: PP inicial → λ=8 (empate PP/HH) → λ=10 (HH) → λ=5, ε=430 (HP) → corregir (5) (HH por ε). El punto explorado y el recomendado se distinguen. Los controles del ejemplo consultan resultados MILP; λ/ε calculan decisiones sobre los pares verificados. Los deslizadores q/K aplican solo la fórmula PP–HH; la reoptimización global se limita a valores de la malla ejecutada. El promedio se rotula como promedio ponderado, no como tercer escenario. No se conectan puntos como si interpolar topologías fuera factible.
+
+Las cifras del paper y los esquemas conceptuales están separados de los resultados propios. Los controles conceptuales de (5) y mínimos no alteran la instancia. Las ecuaciones se muestran con HTML/CSS local; no hay fuentes, librerías matemáticas o recursos obligatorios de Internet. Las referencias DOI son enlaces opcionales. Se respeta `prefers-reduced-motion`.
+
+`docs/model-view.js` concentra formateo, dominancia, decisiones y promedios en funciones puras. `docs/app.js` gestiona escenas y SVG. Para comprobar JavaScript con Node.js (solo desarrollo, no necesario para abrir la web):
+
+```powershell
+node --check docs/model-view.js
+node --check docs/app.js
+node --test tests/presentation.test.cjs
+```
+
+En este ordenador también se preparó `.tools/node.exe` para esas pruebas; queda excluido de la entrega. `--reports-only` actualiza ahora el texto y los contadores de validación de `data.js` desde los registros reales, sin reoptimizar ni editar a mano las soluciones.
+
+Verificación de esta presentación: 155 pruebas Python y 29 JavaScript superadas, carga `file://` con Chrome en modo Offline, emulación de 1920×1080, 1366×768 y 390×844, pantalla completa nativa, notas y estados de demostración. Registro detallado y limitaciones en `results/verificacion_presentacion.md`; capturas completas en `results/presentation/`. Para medir una ventana durante revisión se puede abrir `docs/index.html?verificar=1`: solo entonces aparece un pequeño diagnóstico de dimensiones; no forma parte del recorrido normal.
 
 En `results/figures/`: Pareto, redes PP/HH en baja, sensibilidad y comparación RP/EEV/WS. Se exportan PDF vectorial y PNG a 300 dpi. `results/resumen_para_informe.md` contiene metodología y resultados; `results/integracion_pdf_v3.md` contiene texto para insertar, tabla de comparación y pie de figura. El PDF original no se modifica.
 
@@ -125,6 +145,15 @@ cd trabajo_final_or
 ```
 
 La subida del código no activa automáticamente GitHub Pages. Para publicar la demo, si la configuración lo permite: Settings → Pages → Deploy from a branch → `main` → `/docs`. Hasta entonces se puede abrir `docs/index.html` localmente.
+
+La revisión de presentación se publica en la rama `main` tras su validación. En este ordenador el checkout independiente es `C:\tmp\trabajo_final_or_20261219`. Para revisar y publicar futuras actualizaciones desde ese checkout:
+
+```powershell
+git diff --stat
+git add -- README.md GUION_PRESENTACION.md simulacion.py docs tests/presentation.test.cjs results entrega_codigo.zip
+git commit -m "Transformar la demo en una presentacion cientifica de diez escenas"
+git -c credential.username=Antonioaguilera2005 push origin main
+```
 
 ## Alcance y limitaciones
 

@@ -1,8 +1,8 @@
 # Resultados computacionales para el informe
 
-Se ejecutó Python 3.12.10, Pyomo 6.9.5 y HiGHS 1.12.0 mediante appsi_highs. Se implementaron (2)–(8), (10)–(23) y los objetivos (25)–(31), distinguiendo (5)/(5') y demanda ≥/=. Se enumeró toda infraestructura base, resolviendo coste y emisiones por separado, y se contrastó con MILP libre. Se exigió estado optimal, mip_rel_gap=0, tolerancia del solver 1e-08, auditoría independiente absoluta 1e-05 y desempate lexicográfico con relajación 1e-07. Se realizaron 1512 llamadas y 2546 fases; tiempo de experimentos 83.892 s (suma de tiempos de construcción y solución: 83.008 s).
+Se ejecutó Python 3.12.10, Pyomo 6.9.5 y HiGHS 1.12.0 mediante appsi_highs. Se implementaron (2)–(8), (10)–(23) y los objetivos (25)–(31), distinguiendo (5)/(5') y demanda ≥/=. Se enumeró toda infraestructura base, resolviendo coste y emisiones por separado, y se contrastó con MILP libre. Se exigió estado optimal, mip_rel_gap=0, tolerancia del solver 1e-08, auditoría independiente absoluta 1e-05 y desempate lexicográfico con relajación 1e-07. Se realizaron 1512 llamadas y 2546 fases; tiempo de experimentos 45.066 s (suma de tiempos de construcción y solución: 44.626 s).
 
-pytest: 155 pruebas superadas, 0 fallos, 0 errores; 5.619 s.
+pytest: 155 pruebas superadas, 0 fallos, 0 errores; 4.751 s.
 
 ## Caso base
 

@@ -488,9 +488,20 @@ def export(bundle,out,html_data):
         write_csv(out/f"{name}.csv",rows)
     payload=json.dumps(bundle,ensure_ascii=False,allow_nan=False,separators=(",",":"))
     (out/"experimentos.json").write_text(payload,encoding="utf-8")
+    export_html(bundle,out,html_data)
+
+
+def export_html(bundle,out,html_data):
+    """Exporta datos y contadores reales sin modificar resultados ni el MILP."""
     # La web necesita detalles de la base y estrés, no miles de auditorías de sensibilidad.
     web={k:v for k,v in bundle.items() if k!="runs"}
     web["runs"]=[{k:v for k,v in r.items() if k!="phases"} for r in bundle["runs"] if r["experiment"] in ("base_enumeration","variant_enumeration") and r["objective"]=="min_cost"]
+    tests_path=out/"pytest_results.json"
+    web["validation"]={"optimal":sum(r["status"]=="optimal" for r in bundle["runs"]),
+        "infeasible":sum(r["status"]=="infeasible" for r in bundle["runs"]),
+        "checks":sum(len(r["validation"]) for r in bundle["runs"]),
+        "violations":sum(not c["valid"] for r in bundle["runs"] for c in r["validation"]),
+        "pytest":json.loads(tests_path.read_text(encoding="utf-8")) if tests_path.exists() else None}
     html_data.parent.mkdir(parents=True,exist_ok=True)
     html_data.write_text("// Generado por simulacion.py. No editar.\nwindow.NETWORK_DATA = "+json.dumps(web,ensure_ascii=False,allow_nan=False,separators=(",",":"))+";\n",encoding="utf-8")
 
@@ -600,7 +611,7 @@ def main():
     parser.add_argument("--epsilon",type=float)
     args=parser.parse_args()
     def package():
-        files=[ROOT/name for name in ("simulacion.py","requirements.txt","README.md",".gitignore")]
+        files=[ROOT/name for name in ("simulacion.py","requirements.txt","README.md",".gitignore","GUION_PRESENTACION.md") if (ROOT/name).exists()]
         for folder in ("data","tests","docs","results"):
             files.extend(p for p in (ROOT/folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc")
         with zipfile.ZipFile(ROOT/"entrega_codigo.zip","w",zipfile.ZIP_DEFLATED) as archive:
@@ -610,7 +621,10 @@ def main():
     if args.package and not args.all:
         package();return
     if args.reports_only:
-        report(json.loads((args.out/"experimentos.json").read_text(encoding="utf-8")),args.out);return
+        bundle=json.loads((args.out/"experimentos.json").read_text(encoding="utf-8"))
+        report(bundle,args.out)
+        export_html(bundle,args.out,args.html_data)
+        return
     a=load_instance(args.instance)
     if not args.all:
         print(json.dumps(solve(a,args.hub_rule,args.demand_rule,args.objective,weight=args.weight,epsilon=args.epsilon),ensure_ascii=False,indent=2,allow_nan=False));return

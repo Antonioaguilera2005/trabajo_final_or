@@ -46,3 +46,7 @@ Los experimentos obligatorios A–F están ejecutados. No se han realizado los o
 ## Preparación de la subida autorizada
 
 Tras la autorización expresa del usuario para subir el proyecto, se comprobó que el repositorio remoto estaba vacío y se clonó en un checkout aislado fuera del árbol del repositorio antecesor. Se prepara un commit en `main` con los archivos de entrega, incluyendo el ZIP actualizado. No se incluyen los documentos privados consultados, entornos, cachés ni temporales. El resultado del push se verifica comparando el commit local con la referencia remota.
+
+## Revisión posterior de presentación
+
+La primera entrega se subió y verificó en el commit `f9f3e55`. El encargo posterior sustituye la demo por una exposición científica de diez escenas y pide dejar la revisión local sin push. Se regeneraron los experimentos (45,066 s), se superaron de nuevo 155 pruebas Python y se añadieron 29 pruebas JavaScript. Los contadores y benchmarks numéricos permanecen iguales. La revisión visual offline, los viewports, las capturas y sus límites se documentan en `verificacion_presentacion.md`. El archivo de pytest y sus salidas se actualizan con esta última ejecución; los tiempos anteriores de este registro son históricos.

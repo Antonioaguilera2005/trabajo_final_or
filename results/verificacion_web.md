@@ -1,5 +1,7 @@
 # Verificación de la demo local
 
+Registro histórico del laboratorio anterior. La verificación de la presentación actual de diez escenas está en `verificacion_presentacion.md`.
+
 Revisión realizada en Chrome el 19/12/2026, abriendo directamente `docs/index.html` con `file://`. No se inició un servidor ni se publicó la web.
 
 - Vista inicial: (5) publicada, ψ=2, ≥ demanda, PP. Coste 780, emisiones 435, fijo 240 y operación esperada 540.
