@@ -1,176 +1,176 @@
-﻿TAP version 13
+TAP version 13
 # Subtest: Estado inicial: PP, publicada, psi2, baja, lambda5, epsilon435
 ok 1 - Estado inicial: PP, publicada, psi2, baja, lambda5, epsilon435
   ---
-  duration_ms: 9.5786
+  duration_ms: 4.5406
   type: 'test'
   ...
 # Subtest: Factibilidad publicada/corregida psi=1
 ok 2 - Factibilidad publicada/corregida psi=1
   ---
-  duration_ms: 1.697
+  duration_ms: 0.4675
   type: 'test'
   ...
 # Subtest: Factibilidad publicada/corregida psi=2
 ok 3 - Factibilidad publicada/corregida psi=2
   ---
-  duration_ms: 0.4232
+  duration_ms: 0.1653
   type: 'test'
   ...
 # Subtest: Factibilidad publicada/corregida psi=3
 ok 4 - Factibilidad publicada/corregida psi=3
   ---
-  duration_ms: 0.4081
+  duration_ms: 0.1672
   type: 'test'
   ...
 # Subtest: Pareto exacto: HP eficiente y excluida al corregir
 ok 5 - Pareto exacto: HP eficiente y excluida al corregir
   ---
-  duration_ms: 7.5278
+  duration_ms: 0.5578
   type: 'test'
   ...
 # Subtest: Ponderación lambda=0
 ok 6 - Ponderación lambda=0
   ---
-  duration_ms: 11.2408
+  duration_ms: 7.8244
   type: 'test'
   ...
 # Subtest: Ponderación lambda=5
 ok 7 - Ponderación lambda=5
   ---
-  duration_ms: 0.597
+  duration_ms: 0.9122
   type: 'test'
   ...
 # Subtest: Ponderación lambda=7.99
 ok 8 - Ponderación lambda=7.99
   ---
-  duration_ms: 0.3715
+  duration_ms: 0.224
   type: 'test'
   ...
 # Subtest: Ponderación lambda=8
 ok 9 - Ponderación lambda=8
   ---
-  duration_ms: 1.3277
+  duration_ms: 0.6659
   type: 'test'
   ...
 # Subtest: Ponderación lambda=8.01
 ok 10 - Ponderación lambda=8.01
   ---
-  duration_ms: 1.2507
+  duration_ms: 0.594
   type: 'test'
   ...
 # Subtest: Ponderación lambda=10
 ok 11 - Ponderación lambda=10
   ---
-  duration_ms: 0.6362
+  duration_ms: 0.3151
   type: 'test'
   ...
 # Subtest: Ponderación lambda=33
 ok 12 - Ponderación lambda=33
   ---
-  duration_ms: 0.2951
+  duration_ms: 0.1218
   type: 'test'
   ...
 # Subtest: Restricción epsilon=435
 ok 13 - Restricción epsilon=435
   ---
-  duration_ms: 0.9182
+  duration_ms: 0.3422
   type: 'test'
   ...
 # Subtest: Restricción epsilon=434
 ok 14 - Restricción epsilon=434
   ---
-  duration_ms: 0.8763
+  duration_ms: 0.127
   type: 'test'
   ...
 # Subtest: Restricción epsilon=430
 ok 15 - Restricción epsilon=430
   ---
-  duration_ms: 0.4585
+  duration_ms: 0.1719
   type: 'test'
   ...
 # Subtest: Restricción epsilon=429
 ok 16 - Restricción epsilon=429
   ---
-  duration_ms: 11.1286
+  duration_ms: 0.2878
   type: 'test'
   ...
 # Subtest: Restricción epsilon=410
 ok 17 - Restricción epsilon=410
   ---
-  duration_ms: 0.5529
+  duration_ms: 0.3747
   type: 'test'
   ...
 # Subtest: Restricción epsilon=409
 ok 18 - Restricción epsilon=409
   ---
-  duration_ms: 0.6671
+  duration_ms: 0.165
   type: 'test'
   ...
 # Subtest: Cambiar la exploración no modifica las recomendaciones
 ok 19 - Cambiar la exploración no modifica las recomendaciones
   ---
-  duration_ms: 1.124
+  duration_ms: 0.3075
   type: 'test'
   ...
 # Subtest: HP nunca soportada: no existe intervalo compatible
 ok 20 - HP nunca soportada: no existe intervalo compatible
   ---
-  duration_ms: 6.1871
+  duration_ms: 3.0332
   type: 'test'
   ...
 # Subtest: Flujos por escenario y promedio sin alterar infraestructura
 ok 21 - Flujos por escenario y promedio sin alterar infraestructura
   ---
-  duration_ms: 8.4909
+  duration_ms: 1.869
   type: 'test'
   ...
 # Subtest: Concepto (5) independiente de las preferencias del ejemplo
 ok 22 - Concepto (5) independiente de las preferencias del ejemplo
   ---
-  duration_ms: 0.8102
+  duration_ms: 0.3596
   type: 'test'
   ...
 # Subtest: Déficit blando no es demanda sin servir
 ok 23 - Déficit blando no es demanda sin servir
   ---
-  duration_ms: 0.7763
+  duration_ms: 0.3165
   type: 'test'
   ...
 # Subtest: Estrés: no convertir EEV/VSS no finitos a cero
 ok 24 - Estrés: no convertir EEV/VSS no finitos a cero
   ---
-  duration_ms: 0.7355
+  duration_ms: 0.581
   type: 'test'
   ...
 # Subtest: Sensibilidad: fórmula separada de malla ejecutada
 ok 25 - Sensibilidad: fórmula separada de malla ejecutada
   ---
-  duration_ms: 0.4926
+  duration_ms: 0.3204
   type: 'test'
   ...
 # Subtest: Entrada no válida no se convierte en una recomendación
 ok 26 - Entrada no válida no se convierte en una recomendación
   ---
-  duration_ms: 0.5395
+  duration_ms: 0.3073
   type: 'test'
   ...
 # Subtest: Tolerancia de dominancia y objetivos fijos contados una vez
 ok 27 - Tolerancia de dominancia y objetivos fijos contados una vez
   ---
-  duration_ms: 0.3863
+  duration_ms: 0.2039
   type: 'test'
   ...
 # Subtest: Diez escenas en orden, scripts locales y fórmulas sin LaTeX crudo
 ok 28 - Diez escenas en orden, scripts locales y fórmulas sin LaTeX crudo
   ---
-  duration_ms: 7.6598
+  duration_ms: 3.9111
   type: 'test'
   ...
 # Subtest: Contadores de la web salen de resultados, no de números manuales
 ok 29 - Contadores de la web salen de resultados, no de números manuales
   ---
-  duration_ms: 320.2569
+  duration_ms: 218.3488
   type: 'test'
   ...
 1..29
@@ -181,4 +181,4 @@ ok 29 - Contadores de la web salen de resultados, no de números manuales
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1117.3868
+# duration_ms 521.8648

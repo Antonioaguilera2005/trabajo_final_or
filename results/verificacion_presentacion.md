@@ -22,7 +22,7 @@ Las únicas modificaciones Python afectan a la exportación de contadores reales
 
 La regeneración del MILP terminó con 1.512 llamadas, 2.546 fases, 1.226 óptimas, 286 infactibles y 97.942 comprobaciones sin incumplimientos. Tiempo de experimentos de esta ejecución: 45,066 s. No es un benchmark de rendimiento. Python 3.12.10, Pyomo 6.9.5, HiGHS/highspy 1.12.0.
 
-Python: **155 pruebas superadas, cero fallos**; salida `155 passed in 4.69s`. JavaScript: **29 pruebas superadas, cero fallos**, con Node.js 22.16.0; última ejecución registrada 1.117 s. Salidas textuales: `pytest_salida.txt` y `javascript_salida.txt`. No se precisan Node, npm ni paquetes JavaScript para abrir la presentación.
+Python: **155 pruebas superadas, cero fallos**; salida `155 passed in 4.69s`. JavaScript: **29 pruebas superadas, cero fallos**, con Node.js 22.16.0; última ejecución registrada 0,522 s. Salidas textuales: `pytest_salida.txt` y `javascript_salida.txt`. No se precisan Node, npm ni paquetes JavaScript para abrir la presentación.
 
 ## Prueba real en Chrome
 
@@ -67,3 +67,11 @@ No se encontró el archivo con nombre exacto `Proyecto_Final_Optimizacion_en_Red
 No se detectaron discrepancias numéricas entre los datos propios verificados y las expectativas del encargo. Esta revisión no valida página a página el PDF final no disponible ni requiere cambiarlo por motivos visuales. Se distinguen cifras publicadas, cálculos propios sobre ellas y resultados del MILP propio. No se reproduce Tianjin, ARIMA ni HGA.
 
 La prueba visual se limita a Chrome local y su emulación de tamaños; no se realizó una batería en varios navegadores ni se publicó GitHub Pages. El guion establece diez minutos orientativos; no se ha cronometrado una exposición real de los dos ponentes.
+
+## Revisión: notas separadas (19 de diciembre de 2026)
+
+Las diez notas de orador se trasladaron a `GUION_PRESENTACION.md`, junto al guion. Se retiraron los diez bloques del HTML, el botón «Notas», su manejador JavaScript y sus estilos. La formulación y los detalles científicos de consulta permanecen en la presentación.
+
+Se superaron de nuevo las 29 pruebas JavaScript, con cero fallos (521,8648 ms), y la comprobación de sintaxis de `docs/app.js`. Tras recargar el archivo local en Chrome se comprobó la ausencia del botón y las notas, así como la carga del ejemplo PP con coste 780, emisiones 435 y ambas recomendaciones iniciales PP. No se modificaron el modelo ni los resultados numéricos.
+
+Las capturas y la fila «Notas y formulación» anteriores documentan la revisión original, previa a esta separación; el HTML actual ya no incluye notas de orador.

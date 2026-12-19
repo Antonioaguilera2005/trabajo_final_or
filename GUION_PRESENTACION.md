@@ -2,7 +2,7 @@
 
 Antonio: escenas 1–4 (0:00–4:00). Pablo: escenas 5–10 (4:00–10:00). Antonio abre preguntas después del cierre; habla una persona cada vez. Si una ecuación genera una pregunta larga, se consulta al terminar para respetar los diez minutos.
 
-Antes de exponer: abrir `docs/index.html` con doble clic, comprobar zoom normal del navegador y pulsar **Restablecer ejemplo** en escena 8. Queda PP, publicada, ψ=2, ≥ demanda, escenario bajo, λ=5, ε=435, q=0,5 y K=110. Volver a escena 1 con el selector. Cerrar todos los detalles; notas ocultas por defecto. «Presentar» o F solicita pantalla completa; Esc sale. Flechas / RePág / AvPág y Anterior/Siguiente cambian de escena; no hay avance automático. Las flechas no se interceptan al editar una entrada. Se puede desplazar libremente si una pantalla baja necesita más espacio.
+Antes de exponer: abrir `docs/index.html` con doble clic, comprobar zoom normal del navegador y pulsar **Restablecer ejemplo** en escena 8. Queda PP, publicada, ψ=2, ≥ demanda, escenario bajo, λ=5, ε=435, q=0,5 y K=110. Volver a escena 1 con el selector. Cerrar todos los detalles. El HTML no contiene notas de orador: se consultan en este documento. «Presentar» o F solicita pantalla completa; Esc sale. Flechas / RePág / AvPág y Anterior/Siguiente cambian de escena; no hay avance automático. Las flechas no se interceptan al editar una entrada. Se puede desplazar libremente si una pantalla baja necesita más espacio.
 
 | Escena | Tiempo | Quién | Qué decir y tocar |
 |---|---|---|---|
@@ -25,3 +25,47 @@ Antes de exponer: abrir `docs/index.html` con doble clic, comprobar zoom normal 
 - Conexiones: misma apertura, PH/HP/HH. La demanda media empata PH/HP a 940; no es una prueba de fallo del HGA completo.
 - Definiciones y estrés: escena 10, detalle RP/EV/EEV/WS. Nunca confundir EV=663 con EEV=677,5; nunca representar EEV infactible con valor cero.
 - Las cifras grandes de Tianjin proceden del artículo. Las cifras de las nueve redes proceden de `window.NETWORK_DATA`. El navegador no ejecuta Pyomo ni HiGHS.
+
+## Notas de orador (separadas del HTML)
+
+Estas son las diez notas retiradas de la presentación. Se conservan aquí junto al guion; no se cargan desde JavaScript ni se incluyen como contenido oculto en la web.
+
+### Escena 1 · 0:00–0:40 · Diseñar la red
+
+Antonio · 40 s. Presentar la pregunta y distinguir diseño de red de camino mínimo. Activar brevemente «Ferrocarril».
+
+### Escena 2 · 0:40–2:00 · Tres líneas de literatura
+
+Antonio · 80 s. Recorrer las tres líneas. Abrir una referencia, cerrar. Terminar con la integración de 2024 y mencionar una actualización posterior.
+
+### Escena 3 · 2:00–3:00 · Dos etapas
+
+Antonio · 60 s. Cambiar a «Alto». Señalar la infraestructura invariable, las tres binarias y el significado de U.
+
+### Escena 4 · 3:00–4:00 · Objetivos
+
+Antonio · 60 s. Activar un sumando fijo y otro operativo. Cerrar: los objetivos pueden entrar en conflicto. Ceder la palabra a Pablo.
+
+### Escena 5 · 4:00–5:00 · Restricción (5)
+
+Pablo · 60 s. Partir de ψ=3 y un enlace. Leer 3·1≥1 y 1≥3. Conectar tres y mostrar que ambas cumplen.
+
+### Escena 6 · 5:00–6:20 · Operación
+
+Pablo · 80 s. Recorrer las familias. En volumen 20, déficit 15 supera presupuesto 12. Ajustar a 23: ¿de dónde salen las tres unidades? Preparar el experimento de estrés.
+
+### Escena 7 · 6:20–7:00 · Método y resultados del artículo
+
+Pablo · 40 s. Leer el flujo de método y el 0,82 %. Aclarar «evaluación simulada, no VSS exacto». No abrir las tablas del HGA salvo pregunta.
+
+### Escena 8 · 7:00–8:00 · Instancia propia
+
+Pablo · 60 s. Restablecer antes de empezar. Mostrar PP: 780/435, dos feeders y hub cerrado. Cambiar baja/alta y destacar aperturas invariables. Volver a baja.
+
+### Escena 9 · 8:00–9:00 · Pareto y elección
+
+Pablo · 60 s. PP inicial; λ=8 y λ=10; volver a λ=5 y poner ε=430; corregir (5). HP deja de ser factible y ε recomienda HH. No abrir sensibilidad en el minuto principal.
+
+### Escena 10 · 9:00–10:00 · Incertidumbre y cierre
+
+Pablo · 60 s. A: incertidumbre sin cambio de diseño. B: VSS=5 sin exceso. C: alternar ≥/=. Terminar con la frase de cierre y abrir preguntas.
