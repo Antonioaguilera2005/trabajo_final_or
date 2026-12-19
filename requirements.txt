@@ -1,0 +1,4 @@
+pyomo==6.9.5
+highspy==1.12.0
+matplotlib==3.10.8
+pytest==9.0.2

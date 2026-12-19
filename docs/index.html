@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio reproducible del MILP estocástico biobjetivo de una red ficticia de puertos secos.">
+  <title>Puertos secos · Laboratorio de optimización</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 8h9v9H7zM21 21h9v9h-9zM7 25h9M11 17v8h10M16 12h10v9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>INVESTIGACIÓN OPERATIVA <span class="brand-sub">Laboratorio computacional</span></span></div>
+    <span class="pill">Python · Pyomo · HiGHS</span>
+  </header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">DISEÑO DE REDES / DOS ETAPAS</p><h1>Optimización de una red<br class="wide"> de puertos secos</h1><p class="lede">Una infraestructura común. Dos escenarios de demanda.<br>Explora el compromiso entre coste, emisiones e incertidumbre.</p></div><aside class="intro-note"><strong>Un caso propio y ficticio</strong><p>2 ciudades · 2 feeders · 1 hub · 1 puerto</p><p>Resultados calculados por un solver. Unidades monetarias y de CO₂ abstractas.</p></aside></div>
+    <nav class="tabs" aria-label="Experimentos"><button data-tab="explore" class="active" aria-selected="true">Explorar la red</button><button data-tab="uncertainty" aria-selected="false">Incertidumbre y exceso</button><button data-tab="sensitivity" aria-selected="false">Sensibilidad</button><button data-tab="connections" aria-selected="false">Conexiones</button></nav>
+    <section id="explore" class="tab-panel">
+      <div class="controls panel">
+        <label>Restricción del hub<select id="hub-rule"><option value="published">(5) Publicada</option><option value="corrected">(5′) Corregida</option></select></label>
+        <label>Mínimo declarado ψ<select id="psi"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <label>Demanda (10)<select id="demand-rule"><option value="inequality">≥ demanda</option><option value="equality">= demanda</option></select></label>
+        <label>Topología<select id="topology"></select></label>
+        <div class="rule-copy"><span id="rule-formula"></span><small id="rule-explanation"></small></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="metrics" class="metrics"></div>
+      <div class="workspace">
+        <article class="panel network-panel"><div class="panel-head"><div><p class="eyebrow">INFRAESTRUCTURA Y FLUJOS</p><h2 id="network-title">La red PP</h2></div><label>Vista del escenario<select id="scenario"><option value="baja">Bajo · p = 0,5</option><option value="alta">Alto · p = 0,5</option><option value="expected">Promedio ponderado</option></select></label></div>
+          <div class="legend"><span class="road-key">Carretera</span><span class="rail-key">Ferrocarril</span><span class="inactive-key">Sin actividad</span></div>
+          <svg id="network" viewBox="0 0 800 350" role="img" aria-label="Red dirigida con flujos por arco"></svg>
+          <p id="scenario-note" class="caption"></p>
+          <div id="operations" class="operations"></div>
+          <details><summary>Capacidades, déficits y verificación por escenario</summary><div id="audit"></div></details>
+        </article>
+        <article class="panel pareto-panel"><div class="panel-head"><div><p class="eyebrow">DOS OBJETIVOS A MINIMIZAR</p><h2>El espacio de decisiones</h2></div><span id="feasible-count" class="pill"></span></div>
+          <svg id="pareto" viewBox="0 0 470 305" role="group" aria-label="Coste horizontal y emisiones vertical; puntos de diseños factibles"></svg>
+          <div class="legend"><span>◆ Eficiente</span><span class="muted">● Dominada</span><span>Selecciona un punto</span></div>
+          <p class="caption">Cada punto es una topología. No hay segmentos de soluciones intermedias.</p>
+          <div class="decision"><div><label>Valor ambiental λ<input id="lambda" type="number" min="0" step="0.01" value="8"></label><p id="weighted-result" aria-live="polite"></p></div><div><label>Límite de emisiones ε<input id="epsilon" type="number" step="1" value="430"></label><p id="epsilon-result" aria-live="polite"></p></div></div>
+          <details><summary>Por qué λ no recupera HP</summary><p>HP necesita λ ≥ 165/5 = 33 para mejorar PP y λ ≤ 35/20 = 1,75 para mejorar HH. No existe tal λ. PP y HH empatan con λ = 200/25 = 8. Un límite ε = 430 sí recupera HP bajo (5) publicada y ψ=2.</p></details>
+        </article>
+      </div>
+      <div class="demo-strip"><span>RECORRIDO DE DEMO</span><button id="demo-pp">Ver PP</button><button id="demo-hp">Ver HP</button><button id="demo-correct">Corregir (5)</button><button id="demo-hh">Ver HH</button><button id="demo-stress">Exceso de envío</button></div>
+      <details class="panel table-panel"><summary>Las nueve configuraciones y su factibilidad</summary><div id="configuration-table"></div><p id="infeasible-list"></p></details>
+      <p class="method-note">Los selectores consultan resultados precalculados por el MILP. λ y ε se evalúan en los pares verificados del caso base; el navegador no ejecuta un solver.</p>
+    </section>
+    <section id="uncertainty" class="tab-panel" hidden>
+      <div class="section-heading"><p class="eyebrow">CUÁNTO VALE DECIDIR CON ESCENARIOS</p><h2>La demanda media puede cambiar la inversión</h2><p>Se usa el mismo coste de apertura, transporte, manipulación y penalización en los cuatro problemas.</p></div>
+      <div class="controls panel"><label>Regla del hub<select id="st-hub"><option value="published">(5) Publicada</option><option value="corrected">(5′) Corregida</option></select></label><label>Regla de demanda<select id="st-demand"><option value="inequality">≥ demanda</option><option value="equality">= demanda</option></select></label></div>
+      <div class="definitions"><p><strong>RP</strong> Infraestructura común y flujos adaptados.</p><p><strong>EV</strong> Diseño para la demanda media.</p><p><strong>EEV</strong> Diseño EV evaluado en ambos escenarios.</p><p><strong>WS</strong> Infraestructura elegida con información perfecta.</p></div>
+      <div id="stochastic-cards" class="experiment-grid"></div>
+      <article class="panel stress-panel"><p class="eyebrow">MISMA DEMANDA, DISTINTO PRESUPUESTO DE PENALIZACIÓN</p><h2>Cuando (10) permite transportar demanda inexistente</h2><p>Demanda baja (20, 11), alta (60, 50). Solo cambia γ de 0,30 a 0,10. La penalización mide déficit de actividad de terminales, no demanda sin servir.</p><div id="stress-comparison"></div><p class="callout">El plan PP con envío exacto costaría 455 en baja, pero viola (18) con γ=0,10. Esa cifra no es el coste de una solución factible.</p></article>
+    </section>
+    <section id="sensitivity" class="tab-panel" hidden>
+      <div class="section-heading"><p class="eyebrow">PROBABILIDAD Y COSTE DEL HUB</p><h2>Un umbral por pares, una comprobación global</h2><p>La fórmula compara PP con HH. Las decisiones globales provienen de nuevas ejecuciones del MILP en una malla discreta.</p></div>
+      <div class="workspace"><article class="panel"><h3>Comparación analítica PP–HH</h3><div class="controls compact"><label>q · escenario alto<input id="analytic-q" type="range" min="0" max="1" step="0.01" value="0.5"></label><label>K · coste fijo del hub<input id="analytic-k" type="range" min="60" max="160" step="1" value="110"></label></div><div id="analytic-result"></div><p class="formula">M = 70 + 40q<br>λ* = (K + M) / (0,5M − 20)</p><p class="caption">Estos deslizadores aplican la fórmula. No reoptimizan la red.</p><svg id="sensitivity-plot" viewBox="0 0 550 280" role="img" aria-label="Umbral analítico según probabilidad y coste del hub"></svg></article>
+      <article class="panel"><h3>Reoptimización global comprobada</h3><div class="controls compact"><label>q verificado<select id="grid-q"><option>0</option><option>0.25</option><option selected>0.5</option><option>0.75</option><option>1</option></select></label><label>K verificado<select id="grid-k"><option>60</option><option>80</option><option selected>110</option><option>160</option></select></label><label>Regla<select id="grid-hub"><option value="published">Publicada</option><option value="corrected">Corregida</option></select></label></div><div id="global-sensitivity"></div><p class="caption">Se conservan las restricciones de los dos escenarios incluso con probabilidad cero. No se interpolan topologías óptimas.</p></article></div>
+    </section>
+    <section id="connections" class="tab-panel" hidden>
+      <div class="section-heading"><p class="eyebrow">APERTURAS FIJAS, CONEXIONES DISTINTAS</p><h2>Abrir las mismas instalaciones no define una única red</h2><p>D1, D2 y H1 están abiertos. Se comparan PH, HP y HH.</p></div>
+      <article class="panel"><div id="connections-table"></div><p>Con demanda media, PH y HP empatan en coste. Con ambos escenarios, PH cuesta menos. HH reduce más las emisiones. Bajo (5′), ψ=2, solo HH satisface el número mínimo de feeders conectados.</p><p class="callout">La selección de conexiones exclusivamente por coste puede eliminar opciones eficientes para estos coeficientes. Este experimento no reproduce ni evalúa el HGA completo del artículo.</p></article>
+    </section>
+    <footer><p><strong>Datos ficticios · elaboración propia</strong> a partir de <code>simulacion.py</code>. <span id="version-note"></span></p><p>Irawan, Salhi, Jones, Dai y Liu (2024). <em>A dry port hub-and-spoke network design: An optimization model, solution method, and application.</em> Computers &amp; Operations Research, 167, 106646. DOI: 10.1016/j.cor.2024.106646.</p><a href="https://github.com/Antonioaguilera2005/trabajo_final_or" rel="noreferrer">Repositorio del proyecto</a><p>Instancia reducida propia. No se reproduce el caso de Tianjin. No se necesitan conexión, servicios externos ni claves para usar esta demo.</p></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿hub_rule,demand_rule,weight,topology,ties,J,run_id
+published,inequality,0,PP,"[""PP""]",780.0,run_00101
+published,inequality,1,PP,"[""PP""]",1215.0,run_00102
+published,inequality,4,PP,"[""PP""]",2520.0,run_00103
+published,inequality,7.99,PP,"[""PP""]",4255.65,run_00104
+published,inequality,8,HH,"[""PP"", ""HH""]",4260.0,run_00105
+published,inequality,8.01,HH,"[""HH""]",4264.1,run_00106
+published,inequality,10,HH,"[""HH""]",5080.0,run_00107
+published,inequality,20,HH,"[""HH""]",9180.0,run_00108
+published,inequality,33,HH,"[""HH""]",14510.0,run_00109
+published,equality,0,PP,"[""PP""]",780.0,run_00137
+published,equality,1,PP,"[""PP""]",1215.0,run_00138
+published,equality,4,PP,"[""PP""]",2520.0,run_00139
+published,equality,7.99,PP,"[""PP""]",4255.65,run_00140
+published,equality,8,PP,"[""PP"", ""HH""]",4260.0,run_00141
+published,equality,8.01,HH,"[""HH""]",4264.1,run_00142
+published,equality,10,HH,"[""HH""]",5080.0,run_00143
+published,equality,20,HH,"[""HH""]",9180.0,run_00144
+published,equality,33,HH,"[""HH""]",14510.0,run_00145
+corrected,inequality,0,PP,"[""PP""]",780.0,run_00173
+corrected,inequality,1,PP,"[""PP""]",1215.0,run_00174
+corrected,inequality,4,PP,"[""PP""]",2520.0,run_00175
+corrected,inequality,7.99,PP,"[""PP""]",4255.65,run_00176
+corrected,inequality,8,HH,"[""PP"", ""HH""]",4260.0,run_00177
+corrected,inequality,8.01,HH,"[""HH""]",4264.1,run_00178
+corrected,inequality,10,HH,"[""HH""]",5080.0,run_00179
+corrected,inequality,20,HH,"[""HH""]",9180.0,run_00180
+corrected,inequality,33,HH,"[""HH""]",14510.0,run_00181
+corrected,equality,0,PP,"[""PP""]",780.0,run_00209
+corrected,equality,1,PP,"[""PP""]",1215.0,run_00210
+corrected,equality,4,PP,"[""PP""]",2520.0,run_00211
+corrected,equality,7.99,PP,"[""PP""]",4255.65,run_00212
+corrected,equality,8,HH,"[""PP"", ""HH""]",4260.0,run_00213
+corrected,equality,8.01,HH,"[""HH""]",4264.1,run_00214
+corrected,equality,10,HH,"[""HH""]",5080.0,run_00215
+corrected,equality,20,HH,"[""HH""]",9180.0,run_00216
+corrected,equality,33,HH,"[""HH""]",14510.0,run_00217

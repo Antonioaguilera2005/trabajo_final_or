@@ -1,0 +1,11 @@
+.venv/
+.tools/
+tmp/
+__pycache__/
+.pytest_cache/
+*.pyc
+*articulo*.pdf
+*Proyecto_Final*.pdf
+*.zip
+!entrega_codigo.zip
+.local/

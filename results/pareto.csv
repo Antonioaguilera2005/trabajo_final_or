@@ -1,0 +1,13 @@
+﻿hub_rule,demand_rule,psi,topologies
+published,inequality,1,"[""PP"", ""HP"", ""HH""]"
+published,equality,1,"[""PP"", ""HP"", ""HH""]"
+corrected,inequality,1,"[""PP"", ""HP"", ""HH""]"
+corrected,equality,1,"[""PP"", ""HP"", ""HH""]"
+published,inequality,2,"[""PP"", ""HP"", ""HH""]"
+published,equality,2,"[""PP"", ""HP"", ""HH""]"
+corrected,inequality,2,"[""PP"", ""HH""]"
+corrected,equality,2,"[""PP"", ""HH""]"
+published,inequality,3,"[""PP"", ""HP"", ""HH""]"
+published,equality,3,"[""PP"", ""HP"", ""HH""]"
+corrected,inequality,3,"[""PP""]"
+corrected,equality,3,"[""PP""]"

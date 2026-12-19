@@ -1,0 +1,9 @@
+﻿case,hub_rule,objective,topology,fc,fe
+connections_stochastic,published,min_cost,PH,940.0,435.0
+connections_stochastic,published,min_emissions,HH,980.0,410.0
+connections_stochastic,corrected,min_cost,HH,980.0,410.0
+connections_stochastic,corrected,min_emissions,HH,980.0,410.0
+connections_mean,published,min_cost,HP,940.0000001,429.99999995
+connections_mean,published,min_emissions,HH,980.0,410.0
+connections_mean,corrected,min_cost,HH,980.0,410.0
+connections_mean,corrected,min_emissions,HH,980.0,410.0
