@@ -75,3 +75,9 @@ Las diez notas de orador se trasladaron a `GUION_PRESENTACION.md`, junto al guio
 Se superaron de nuevo las 29 pruebas JavaScript, con cero fallos (521,8648 ms), y la comprobación de sintaxis de `docs/app.js`. Tras recargar el archivo local en Chrome se comprobó la ausencia del botón y las notas, así como la carga del ejemplo PP con coste 780, emisiones 435 y ambas recomendaciones iniciales PP. No se modificaron el modelo ni los resultados numéricos.
 
 Las capturas y la fila «Notas y formulación» anteriores documentan la revisión original, previa a esta separación; el HTML actual ya no incluye notas de orador.
+
+## Revisión: barra inferior con «Siguiente» (19 de diciembre de 2026)
+
+La barra inferior contiene únicamente el botón «Siguiente», alineado a la derecha. Se retiraron «Anterior», el contador, el tiempo y el título de la escena, junto con sus referencias JavaScript y estilos. El selector superior y los atajos de teclado conservan la navegación entre escenas.
+
+Se comprobó la sintaxis de `docs/app.js` y la carga real desde disco en Chrome. La inspección visual y de accesibilidad mostró solo «Siguiente» en el pie; al pulsarlo, el selector pasó de «01 · Diseñar la red» a «02 · Tres líneas de literatura». El guion conserva los tiempos de exposición por separado.

@@ -2,7 +2,7 @@
 
 Antonio: escenas 1–4 (0:00–4:00). Pablo: escenas 5–10 (4:00–10:00). Antonio abre preguntas después del cierre; habla una persona cada vez. Si una ecuación genera una pregunta larga, se consulta al terminar para respetar los diez minutos.
 
-Antes de exponer: abrir `docs/index.html` con doble clic, comprobar zoom normal del navegador y pulsar **Restablecer ejemplo** en escena 8. Queda PP, publicada, ψ=2, ≥ demanda, escenario bajo, λ=5, ε=435, q=0,5 y K=110. Volver a escena 1 con el selector. Cerrar todos los detalles. El HTML no contiene notas de orador: se consultan en este documento. «Presentar» o F solicita pantalla completa; Esc sale. Flechas / RePág / AvPág y Anterior/Siguiente cambian de escena; no hay avance automático. Las flechas no se interceptan al editar una entrada. Se puede desplazar libremente si una pantalla baja necesita más espacio.
+Antes de exponer: abrir `docs/index.html` con doble clic, comprobar zoom normal del navegador y pulsar **Restablecer ejemplo** en escena 8. Queda PP, publicada, ψ=2, ≥ demanda, escenario bajo, λ=5, ε=435, q=0,5 y K=110. Volver a escena 1 con el selector. Cerrar todos los detalles. El HTML no contiene notas de orador: se consultan en este documento. «Presentar» o F solicita pantalla completa; Esc sale. Flechas / RePág / AvPág y el selector cambian de escena; la barra inferior solo contiene «Siguiente». No hay avance automático. Las flechas no se interceptan al editar una entrada. Se puede desplazar libremente si una pantalla baja necesita más espacio.
 
 | Escena | Tiempo | Quién | Qué decir y tocar |
 |---|---|---|---|
