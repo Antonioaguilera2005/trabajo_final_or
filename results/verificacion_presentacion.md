@@ -70,7 +70,7 @@ La prueba visual se limita a Chrome local y su emulación de tamaños; no se rea
 
 ## Revisión: notas separadas (19 de diciembre de 2026)
 
-Las diez notas de orador se trasladaron a `GUION_PRESENTACION.md`, junto al guion. Se retiraron los diez bloques del HTML, el botón «Notas», su manejador JavaScript y sus estilos. La formulación y los detalles científicos de consulta permanecen en la presentación.
+Las diez notas de orador se trasladaron a el material local de exposici?n, junto al guion. Se retiraron los diez bloques del HTML, el botón «Notas», su manejador JavaScript y sus estilos. La formulación y los detalles científicos de consulta permanecen en la presentación.
 
 Se superaron de nuevo las 29 pruebas JavaScript, con cero fallos (521,8648 ms), y la comprobación de sintaxis de `docs/app.js`. Tras recargar el archivo local en Chrome se comprobó la ausencia del botón y las notas, así como la carga del ejemplo PP con coste 780, emisiones 435 y ambas recomendaciones iniciales PP. No se modificaron el modelo ni los resultados numéricos.
 

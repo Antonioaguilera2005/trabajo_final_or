@@ -94,36 +94,6 @@
       }
     ]
   },
-  "presenter_1280_720": {
-    "modelo": {
-      "title": "El modelo",
-      "count": "4 de 12",
-      "total": "de 9:35",
-      "words": 128,
-      "font": 21.75,
-      "width": 858,
-      "availableWidth": 858,
-      "height": 409,
-      "availableHeight": 436,
-      "connected": true,
-      "errors": [],
-      "pass": true
-    },
-    "restricciones": {
-      "title": "Qué redes son factibles",
-      "count": "5 de 12",
-      "total": "de 9:35",
-      "words": 126,
-      "font": 23.625,
-      "width": 858,
-      "availableWidth": 858,
-      "height": 433,
-      "availableHeight": 436,
-      "connected": true,
-      "errors": [],
-      "pass": true
-    }
-  },
   "pdf": {
     "pages": 21,
     "content_pages": 19,
@@ -141,9 +111,8 @@
     "external_resources": false,
     "checked_speaker_phrases": 137
   },
-  "duration_seconds": 575,
-  "speakers_seconds": {
-    "Antonio": 280,
-    "Pablo": 295
+  "publication": {
+    "audience_only": true,
+    "speaker_notes_included": false
   }
 }

@@ -6,7 +6,6 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "entrega" / "presentacion.html"
-FUERA = ["js/enlace.js"]                                   # lo único de la página principal que no se entrega
 lee = lambda p: (RAIZ / p).read_text(encoding="utf8")
 
 # Quien abra el archivo no conoce las teclas, así que aquí sí hay una navegación discreta
@@ -30,7 +29,7 @@ def css(ruta):
 def monta():
     h = re.sub(r"<!--.*?-->\n?", "", lee("index.html"), flags=re.S)
     h = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f"<style>{css(m[1])}</style>", h)
-    h = re.sub(r'<script src="([^"]+)"></script>\n?', lambda m: "" if m[1] in FUERA else f"<script>\n{sin_comentarios(lee(m[1]))}</script>\n", h)
+    h = re.sub(r'<script src="([^"]+)"></script>\n?', lambda m: f"<script>\n{sin_comentarios(lee(m[1]))}</script>\n", h)
     h = h.replace("</head>", f"<style>{NAV_CSS}</style>\n</head>").replace("</main>", NAV_HTML + "\n</main>").replace("</body>", f"<script>{NAV_JS}</script>\n</body>")
     return h
 
@@ -42,22 +41,11 @@ def comprueba(h):
         if p in sin_fuentes.lower():
             i = sin_fuentes.lower().index(p)
             mal.append(f"aparece «{p}»: …{sin_fuentes[max(0, i - 40):i + 50]!r}")
-    plano = re.sub(r"\s+", " ", sin_fuentes)
-    frases = [f.strip() for t in re.findall(r'^\s+"(.*)",$', lee("js/guion.js"), flags=re.M) for f in re.split(r"(?<=[.?:])\s|\[[^\]]*\]", t)]
-    frases = [f for f in frases if len(f) > 18]
-    if len(frases) < 80:
-        mal.append(f"solo he sabido leer {len(frases)} frases del guion; revisa el formato de guion.js")
-    textos = re.sub(r"<[^>]+>", "", plano)
-    colado = [f for f in frases if f in textos]
-    mal += [f"frase del guion: «{f}»" for f in colado]
-    for acot in re.findall(r"\[[A-ZÁÉÍÓÚ][^\]]{6,}\]", lee("js/guion.js")):
-        if acot in textos:
-            mal.append(f"acotación del guion: {acot}")
     for m in re.findall(r'(?:src|href)="([^"]+)"|url\(([^)]+)\)', sin_fuentes):
         u = m[0] or m[1]
         if not u.startswith(("data:", "#")):
             mal.append(f"recurso externo: {u}")
-    return mal, len(frases)
+    return mal
 
 
 def prueba_chrome():
@@ -72,7 +60,7 @@ def prueba_chrome():
 
 
 html = monta()
-mal, n = comprueba(html)
+mal = comprueba(html)
 if mal:
     print("NO se ha generado. Se ha colado algo:\n  - " + "\n  - ".join(mal))
     sys.exit(1)
@@ -80,6 +68,6 @@ SALIDA.parent.mkdir(exist_ok=True)
 SALIDA.write_text(html, encoding="utf8", newline="\n")
 ok = prueba_chrome()
 print(f"{SALIDA}  ({SALIDA.stat().st_size / 1e6:.1f} MB)")
-print(f"Comprobado: ninguna de las {n} frases del guion, ni presentador, ni teclas N/P, ni recursos externos.")
+print("Comprobado: sin notas de orador, código de presentador, teclas N/P ni recursos externos.")
 print({True: "Comprobado: se abre en Chrome con file://", False: "FALLO: Chrome no lo pinta bien", None: "Aviso: no encuentro Chrome para probarlo"}[ok])
 sys.exit(0 if ok is not False else 1)

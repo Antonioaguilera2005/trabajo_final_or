@@ -4,7 +4,7 @@ Implementación computacional del ejemplo propio asociado al estudio de Irawan, 
 
 Los datos son ficticios y las unidades monetarias y de CO₂ abstractas. Se implementa el MILP de dos etapas y se ejecutan experimentos A–F del encargo. No se reproduce Tianjin ni se implementan HGA o ARIMA. El [informe de entrega](Proyecto_Final_Optimizacion_en_Redes_Entrega.pdf) está disponible en el repositorio como archivo separado del ZIP de código. El artículo original y las versiones privadas del informe no se incluyen.
 
-La presentación para exponer es la de Pablo, en [`presentacion/`](presentacion/README.md): abrir `presentacion/iniciar.bat` y pulsar P para el guion y el cronómetro. Para verla sin servidor, abrir [`presentacion/entrega/presentacion.html`](presentacion/entrega/presentacion.html). Tiene doce secciones, 9 min 35 s de guion y un bloque reforzado de objetivos y restricciones. El guion actualizado está en [`GUION_PRESENTACION.md`](GUION_PRESENTACION.md). El HTML anterior de `docs/` se conserva como material complementario.
+La presentación está en [`presentacion/`](presentacion/README.md). Para verla sin servidor, abrir [`presentacion/entrega/presentacion.html`](presentacion/entrega/presentacion.html); también se puede usar `presentacion/iniciar.bat`. Contiene doce secciones y un bloque dedicado a objetivos y restricciones. El HTML anterior de `docs/` se conserva como material complementario.
 
 La revisión del informe frente al enunciado y su correspondencia con la presentación se documentan en [`results/revision_final_20261220.md`](results/revision_final_20261220.md).
 
@@ -101,9 +101,9 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Abrir `http://localhost:8000`. Con el entorno portátil usar `.\.tools\python\python.exe -m http.server 8000 --bind 127.0.0.1 --directory docs`. Terminar con Ctrl+C.
 
-Esta demo complementaria es una historia continua de diez escenas: problema → literatura → dos etapas → objetivos → restricciones estratégicas → operación → método/resultados del artículo → instancia propia → Pareto/elección → incertidumbre y cierre. La exposición actual de los dos ponentes usa las doce secciones de `presentacion/` y el reparto de `GUION_PRESENTACION.md`.
+Esta demo complementaria es una historia continua de diez escenas: problema → literatura → dos etapas → objetivos → restricciones estratégicas → operación → método/resultados del artículo → instancia propia → Pareto/elección → incertidumbre y cierre. La presentación principal usa las doce secciones de `presentacion/`.
 
-Usar «Siguiente», flechas, RePág/AvPág o el selector de escenas. La barra inferior solo muestra el botón «Siguiente». «Presentar» o F solicita pantalla completa (Esc sale). Las flechas mantienen su comportamiento normal en selectores y entradas; no hay avance por temporizador. El guion y las notas de orador están separados en `GUION_PRESENTACION.md`; el HTML no contiene el botón ni notas ocultas. La página sigue siendo desplazable en pantallas bajas; las fórmulas completas y la sensibilidad están en detalles para preguntas.
+Usar «Siguiente», flechas, RePág/AvPág o el selector de escenas. La barra inferior solo muestra el botón «Siguiente». «Presentar» o F solicita pantalla completa (Esc sale). Las flechas mantienen su comportamiento normal en selectores y entradas; no hay avance por temporizador. El HTML no contiene notas de orador. La página sigue siendo desplazable en pantallas bajas; las fórmulas completas y la sensibilidad están en detalles para preguntas.
 
 **Estado inicial y restablecimiento:** PP explorada, (5) publicada, ψ=2, demanda ≥, escenario bajo, λ=5, ε=435, q=0,5, K=110; ambas recomendaciones son PP. Pulsar «Restablecer ejemplo» en escena 8 o R fuera de una entrada devuelve exactamente ese estado. Explorar HP no modifica las preferencias. Si una regla vuelve infactible el diseño explorado, se conserva su nombre y se explica el motivo; no se muestran flujos ficticios ni se cambia a otro diseño silenciosamente.
 
@@ -154,8 +154,8 @@ La revisión de presentación se publica en la rama `main` tras su validación. 
 
 ```powershell
 git diff --stat
-git add -- README.md GUION_PRESENTACION.md simulacion.py docs tests/presentation.test.cjs results entrega_codigo.zip
-git commit -m "Transformar la demo en una presentacion cientifica de diez escenas"
+git add -- README.md simulacion.py docs presentacion tests results entrega_codigo.zip .gitignore .gitattributes
+git commit -m "Actualizar la presentacion y el codigo del proyecto"
 git -c credential.username=Antonioaguilera2005 push origin main
 ```
 

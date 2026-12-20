@@ -611,12 +611,15 @@ def main():
     parser.add_argument("--epsilon",type=float)
     args=parser.parse_args()
     def package():
-        files=[ROOT/name for name in ("simulacion.py","requirements.txt","README.md",".gitignore",".gitattributes","GUION_PRESENTACION.md") if (ROOT/name).exists()]
+        private_paths={"GUION_PRESENTACION.md","presentacion/js/guion.js","presentacion/presenter.html","presentacion/js/presentador.js","presentacion/js/enlace.js","presentacion/css/presentador.css","presentacion/herramientas/probar.py"}
+        files=[ROOT/name for name in ("simulacion.py","requirements.txt","README.md",".gitignore",".gitattributes") if (ROOT/name).exists()]
         for folder in ("data","tests","docs","results","presentacion"):
             files.extend(p for p in (ROOT/folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc")
         with zipfile.ZipFile(ROOT/"entrega_codigo.zip","w",zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(files):
-                archive.write(path,path.relative_to(ROOT).as_posix())
+                relative=path.relative_to(ROOT).as_posix()
+                if relative not in private_paths:
+                    archive.write(path,relative)
         print("Paquete creado:",ROOT/"entrega_codigo.zip")
     if args.package and not args.all:
         package();return

@@ -1,4 +1,4 @@
-// CONTROLES INTERACTIVOS. Las dos ventanas los pintan con este mismo código, así que siempre son iguales.
+// CONTROLES INTERACTIVOS de la presentación.
 "use strict";
 (() => {
   const R = window.ROTULOS;

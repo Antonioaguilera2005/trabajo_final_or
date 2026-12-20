@@ -1,4 +1,4 @@
-// VENTANA PRINCIPAL: secciones, teclado y partes interactivas. No sabe nada del presentador (eso está en enlace.js).
+// VENTANA PRINCIPAL: secciones, teclado y partes interactivas.
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id), T = window.TEXTOS, D = window.DATOS, C = window.CONTROLES, num = C.num;

@@ -10,3 +10,10 @@ __pycache__/
 *.zip
 !entrega_codigo.zip
 .local/
+/GUION_PRESENTACION.md
+/presentacion/js/guion.js
+/presentacion/presenter.html
+/presentacion/js/presentador.js
+/presentacion/js/enlace.js
+/presentacion/css/presentador.css
+/presentacion/herramientas/probar.py

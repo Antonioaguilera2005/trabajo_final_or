@@ -17,7 +17,7 @@ if not defined PY (
 
 echo.
 echo   Presentacion:  http://localhost:8001
-echo   P o N abre el presentador. F11 pone la pantalla completa. R abre la reserva.
+echo   Flechas para navegar. F11 pone la pantalla completa. R abre los anexos.
 echo.
 %PY% herramientas\servidor.py --abrir
 echo.

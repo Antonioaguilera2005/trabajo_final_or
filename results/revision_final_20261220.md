@@ -24,16 +24,14 @@ El apartado 3, señalado como prioritario por el profesor, está desarrollado de
 
 - Los nueve pares coste/emisiones de la tabla 12 coinciden con `presentacion/js/datos.js`. PP: 780/435; HP: 945/430; HH: 980/410.
 - Con la ecuación publicada son factibles nueve topologías; con la corregida y ψ=2, cinco. HP es eficiente con la publicada y queda excluida al corregir.
-- Se conserva el empate PP/HH en λ=8 y el caso de ε=430 que recupera HP con la regla publicada. El guion explicita el empate.
+- Se conserva el empate PP/HH en λ=8 y el caso de ε=430 que recupera HP con la regla publicada.
 - La variante con γ=0,30 conserva RP=672,5, EEV=677,5 y VSS=5. El estrés con γ=0,10 distingue sobreenvío y falta de recurso con demanda exacta.
-- La presentación parte ahora de λ=5 y ε=435, tal como indica el informe. Para eliminar valores recordados de ensayos anteriores se usa «Restablecer controles» en el presentador.
+- La presentación parte de λ=5 y ε=435, tal como indica el informe.
 - El 0,82 % de Tianjin se explica como diferencia de evaluación simulada, sin atribuirlo a una reproducción propia ni identificarlo con un VSS exacto.
 
-## Ajuste del tiempo de exposición
+## Presentación
 
-Se mantiene la estética y la narrativa de Pablo. El bloque de modelo/objetivos pasa de 75 a 95 segundos y se añade una sección de restricciones de 50 segundos. Los 70 segundos se recuperan de problema (-10), literatura (-10), Tianjin (-15), instancia (-10), elección (-10), mínimo de feeders (-5), sobreenvío (-5) y cierre (-5).
-
-El total sigue en **575 segundos (9 min 35 s)**. Antonio presenta las secciones 1-6, durante 4 min 40 s, y Pablo las secciones 7-12, durante 4 min 55 s. Quedan 25 segundos de margen orientativo; no es una exposición real cronometrada. El guion completo y los tiempos están en `GUION_PRESENTACION.md` y en `presentacion/js/guion.js`.
+La presentación tiene doce secciones y conserva la narrativa y el diseño de Pablo.
 
 La ampliación explica por qué el problema es lineal entero mixto, la infraestructura común entre escenarios, los componentes de cada objetivo y la dificultad combinatoria. La nueva pantalla muestra ocho expresiones agrupadas en apertura/conexión, demanda/conservación, capacidad/activación y mínimos/presupuesto. Las expresiones completas se conservan en la reserva.
 
@@ -42,9 +40,8 @@ La ampliación explica por qué el problema es lineal entero mixto, la infraestr
 - 155 pruebas Python superadas en 5,00 segundos; no se modificó la formulación ni los resultados del solver.
 - Sintaxis de los scripts JavaScript y compilación de los archivos Python modificados comprobadas.
 - 22 comprobaciones funcionales de navegador: doce secciones, fórmulas renderizadas, navegación, valores iniciales, PP/HH en λ=8, HH en λ=10, HP con ε=430, cinco redes al corregir y solución 00 con demanda exacta en el estrés.
-- HTML de entrega regenerado y abierto con `file://` en Chrome. El generador comprueba que no contiene ninguna de las 137 frases identificadas del guion, código de presentador ni recursos externos.
-- Guion y presentación enlazados en una prueba local con BroadcastChannel. Las dos secciones ampliadas muestran doce secciones totales y objetivo de 9:35. No se repitió la prueba de teclas físicas y cambio de foco de Windows.
-- Revisión visual a 1600x900 de las diapositivas ampliadas y a 1280x720 del presentador. En este último tamaño el guion cabe entero, con letras de 21,75 px en modelo y 23,625 px en restricciones, sin errores JavaScript observados por la prueba.
+- HTML de entrega regenerado y abierto con `file://` en Chrome. El generador comprueba que contiene únicamente las diapositivas y sus interacciones, sin recursos externos.
+- Revisión visual a 1600x900 de las diapositivas ampliadas, sin errores de composición observados.
 - Resultados estructurados de las comprobaciones en `verificacion_presentacion_pablo.json`. El ZIP se regenera para incluir también `presentacion/` y se comprueba contra los archivos actuales.
 
 SHA-256 del PDF de entrega: `A991BF0FF1C403F1A8E55810439D912283A700E495D81CE7EC6CC7D81433C791`.
