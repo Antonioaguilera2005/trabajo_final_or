@@ -6,7 +6,8 @@ title Puertos secos - servidor (no cerrar)
 cd /d "%~dp0"
 
 set "PY="
-where py >nul 2>nul && set "PY=py -3"
+if exist "..\.tools\python\python.exe" set PY="%~dp0..\.tools\python\python.exe"
+if not defined PY ( where py >nul 2>nul && set "PY=py -3" )
 if not defined PY ( where python >nul 2>nul && set "PY=python" )
 if not defined PY (
   echo No encuentro Python. Plan B: abre entrega\presentacion.html con doble clic.

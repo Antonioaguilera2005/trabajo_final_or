@@ -6,8 +6,8 @@
   const LISTA = {
     demanda: { sec: "modelo", tipo: "opciones", valores: ["baja", "alta"], inicio: "baja" },
     diseno: { sec: "instancia", tipo: "matriz", valores: REDES, inicio: "PP" },
-    lambda: { sec: "decision", tipo: "rango", min: 0, max: 20, paso: 0.5, inicio: 2 },
-    eps: { sec: "decision", tipo: "rango", min: 400, max: 450, paso: 1, inicio: 440 },
+    lambda: { sec: "decision", tipo: "rango", min: 0, max: 20, paso: 0.5, inicio: 5 },
+    eps: { sec: "decision", tipo: "rango", min: 400, max: 450, paso: 1, inicio: 435 },
     modo: { sec: "decision", tipo: "oculto", valores: ["lambda", "eps"], inicio: "lambda" },
     regla: { sec: "minimo", tipo: "opciones", valores: ["publicada", "corregida"], inicio: "publicada" },
     plan: { sec: "incertidumbre", tipo: "opciones", valores: ["media", "escenarios"], inicio: "media" },

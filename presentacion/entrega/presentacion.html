@@ -87,6 +87,14 @@ h3 { font-size: 26px; font-weight: 600; line-height: 1.2; }
 .momento { position: absolute; left: 985px; width: 535px; } .momento .f { margin: 12px 0 10px; font-size: 30px; } .momento p { font-size: 23px; color: var(--gris); text-wrap: pretty; }
 .objetivos { position: absolute; left: 560px; top: 672px; width: 960px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 .objetivos > div { display: grid; grid-template-columns: auto auto 1fr; column-gap: 16px; align-items: center; border-top: 2px solid var(--tinta); padding-top: 10px; }
+.tipo-modelo { position: absolute; left: 80px; top: 139px; width: 1440px; font-size: 24px; color: var(--gris); }
+#escenario:has(#restricciones.activa) #red { opacity: 0; }
+.bloques-restricciones { position: absolute; left: 80px; top: 205px; width: 1440px; display: grid; grid-template-columns: 1fr 1fr; gap: 42px 65px; }
+.bloques-restricciones > div { border-top: 1.5px solid var(--linea); padding-top: 14px; }
+.bloques-restricciones h3 { margin-bottom: 12px; }
+.bloques-restricciones .fila-formula { min-height: 57px; display: flex; align-items: center; gap: 16px; font-size: 28px; white-space: nowrap; }
+.bloques-restricciones small { font-size: 18px; color: var(--gris); }
+.bloques-restricciones p { margin-top: 12px; max-width: 650px; font-size: 23px; line-height: 1.3; color: var(--gris); }
 .objetivos b { grid-column: 1 / -1; font-weight: 600; } .objetivos .f { font-size: 29px; min-height: 62px; display: flex; align-items: center; grid-row: 2; } .objetivos i { font-style: normal; font-size: 29px; grid-row: 2; grid-column: 2; }
 .objetivos .f + small + i + .f { grid-column: 3; } .objetivos small { grid-row: 3; font-size: 19px; color: var(--gris); } .objetivos small:last-child { grid-column: 3; }
 
@@ -167,6 +175,7 @@ h3 { font-size: 26px; font-weight: 600; line-height: 1.2; }
 
 <section id="modelo">
   <h2 data-t="modelo.titulo"></h2>
+  <p class="tipo-modelo" data-t="modelo.tipo"></p>
   <div class="caja-controles" data-controles="demanda" style="left:85px;top:640px"></div>
   <div class="momento" style="top:205px"><h3 data-t="modelo.antes"></h3><div class="f" data-f="binarias"></div><p data-t="modelo.antes_t"></p></div>
   <div class="momento" style="top:425px"><h3 data-t="modelo.despues"></h3><div class="f" data-f="continuas"></div><p data-t="modelo.despues_t"></p></div>
@@ -175,6 +184,17 @@ h3 { font-size: 26px; font-weight: 600; line-height: 1.2; }
     <div><b data-t="modelo.emisiones"></b><span class="f" data-f="emis"></span><small data-t="modelo.fijo"></small><i>+</i><span class="f" data-f="emisOp"></span><small data-t="modelo.esperado"></small></div>
   </div>
   <p class="fuente" data-t="modelo.fuente"></p>
+</section>
+
+<section id="restricciones">
+  <h2 data-t="restricciones.titulo"></h2>
+  <div class="bloques-restricciones">
+    <div><h3 data-t="restricciones.apertura"></h3><div class="fila-formula"><span data-f="e3"></span><small>(3)</small><span data-f="e4"></span><small>(4)</small></div><p data-t="restricciones.apertura_t"></p></div>
+    <div><h3 data-t="restricciones.demanda"></h3><div class="fila-formula"><span data-f="e10"></span><small>(10)</small></div><div class="fila-formula"><span data-f="e13"></span><small>(13)</small></div><p data-t="restricciones.demanda_t"></p></div>
+    <div><h3 data-t="restricciones.capacidad"></h3><div class="fila-formula"><span data-f="e11"></span><small>(11)</small></div><div class="fila-formula"><span data-f="e14"></span><small>(14)</small></div><p data-t="restricciones.capacidad_t"></p></div>
+    <div><h3 data-t="restricciones.minimos"></h3><div class="fila-formula"><span data-f="e12"></span><small>(12)</small></div><div class="fila-formula"><span data-f="e18"></span><small>(18)</small></div><p data-t="restricciones.minimos_t"></p></div>
+  </div>
+  <p class="fuente" data-t="restricciones.fuente"></p>
 </section>
 
 <section id="tianjin">
@@ -306,13 +326,27 @@ window.TEXTOS = {
   modelo: {
     corto: "El modelo",
     titulo: "Primero se construye. Después llega la demanda.",
+    tipo: "Lineal entero mixto (MILP) · estocástico de dos etapas · biobjetivo",
     antes: "Antes de conocer la demanda",
     antes_t: "Qué terminales abrir y a dónde conectarlas. Son decisiones de sí o no, y valen para todos los escenarios.",
     despues: "En cada escenario",
     despues_t: "Cuánta carga va por cada arco. Si una terminal abierta no llega a su mínimo, se paga una penalización.",
     coste: "Coste", emisiones: "Emisiones",
-    fijo: "construir, una vez", esperado: "operar, en promedio",
-    fuente: "Irawan et al. (2024), ecuaciones (25)–(31). Programa lineal entero mixto, estocástico de dos etapas y biobjetivo.",
+    fijo: "parte fija, una vez", esperado: "operación esperada",
+    fuente: "Coste: inversión, transporte, manipulación y déficits. Emisiones: instalaciones y transporte. Irawan et al. (2024), (25)–(31).",
+  },
+  restricciones: {
+    corto: "Qué redes son factibles",
+    titulo: "Las restricciones dicen qué redes pueden funcionar",
+    apertura: "Abrir y conectar",
+    apertura_t: "Un feeder abierto elige una salida; conectarse a un hub exige abrirlo. La infraestructura es común a todos los escenarios.",
+    demanda: "Atender y conservar",
+    demanda_t: "Cada ciudad envía al menos su demanda. En las terminales, todo lo que entra debe salir; (15) hace lo mismo en el hub.",
+    capacidad: "Respetar capacidades y enlaces",
+    capacidad_t: "Si la terminal o el enlace están cerrados, su flujo es cero. El hub también tiene capacidad máxima, mediante (16).",
+    minimos: "Penalizar la actividad que falta",
+    minimos_t: "U es déficit de actividad, no carga sin servir. Su penalización se limita por escenario a una fracción γ del coste fijo F¹.",
+    fuente: "Ejemplos de (2)–(18), para todos los índices pertinentes. Binarias: (6)–(8); flujos y déficits continuos ≥ 0: (19)–(23). Irawan et al. (2024).",
   },
   tianjin: {
     corto: "Resultados en Tianjin",
@@ -481,8 +515,8 @@ window.DATOS = {"base":{"00":{"fc":900.0,"fe":720.0,"fijo":0.0,"esc":{"baja":{"c
   const LISTA = {
     demanda: { sec: "modelo", tipo: "opciones", valores: ["baja", "alta"], inicio: "baja" },
     diseno: { sec: "instancia", tipo: "matriz", valores: REDES, inicio: "PP" },
-    lambda: { sec: "decision", tipo: "rango", min: 0, max: 20, paso: 0.5, inicio: 2 },
-    eps: { sec: "decision", tipo: "rango", min: 400, max: 450, paso: 1, inicio: 440 },
+    lambda: { sec: "decision", tipo: "rango", min: 0, max: 20, paso: 0.5, inicio: 5 },
+    eps: { sec: "decision", tipo: "rango", min: 400, max: 450, paso: 1, inicio: 435 },
     modo: { sec: "decision", tipo: "oculto", valores: ["lambda", "eps"], inicio: "lambda" },
     regla: { sec: "minimo", tipo: "opciones", valores: ["publicada", "corregida"], inicio: "publicada" },
     plan: { sec: "incertidumbre", tipo: "opciones", valores: ["media", "escenarios"], inicio: "media" },

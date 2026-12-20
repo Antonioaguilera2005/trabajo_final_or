@@ -611,8 +611,8 @@ def main():
     parser.add_argument("--epsilon",type=float)
     args=parser.parse_args()
     def package():
-        files=[ROOT/name for name in ("simulacion.py","requirements.txt","README.md",".gitignore","GUION_PRESENTACION.md") if (ROOT/name).exists()]
-        for folder in ("data","tests","docs","results"):
+        files=[ROOT/name for name in ("simulacion.py","requirements.txt","README.md",".gitignore",".gitattributes","GUION_PRESENTACION.md") if (ROOT/name).exists()]
+        for folder in ("data","tests","docs","results","presentacion"):
             files.extend(p for p in (ROOT/folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc")
         with zipfile.ZipFile(ROOT/"entrega_codigo.zip","w",zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(files):

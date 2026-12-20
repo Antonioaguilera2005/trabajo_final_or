@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-20",
+  "presentation_base_commit": "c3b2840c177c8581914e373dfc0eee5c6f14290a",
+  "main_browser": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "12 main sections",
+        "pass": true
+      },
+      {
+        "name": "all formulas rendered",
+        "pass": true
+      },
+      {
+        "name": "navigation pregunta",
+        "pass": true
+      },
+      {
+        "name": "navigation problema",
+        "pass": true
+      },
+      {
+        "name": "navigation literatura",
+        "pass": true
+      },
+      {
+        "name": "navigation modelo",
+        "pass": true
+      },
+      {
+        "name": "navigation restricciones",
+        "pass": true
+      },
+      {
+        "name": "navigation tianjin",
+        "pass": true
+      },
+      {
+        "name": "navigation instancia",
+        "pass": true
+      },
+      {
+        "name": "navigation decision",
+        "pass": true
+      },
+      {
+        "name": "navigation minimo",
+        "pass": true
+      },
+      {
+        "name": "navigation incertidumbre",
+        "pass": true
+      },
+      {
+        "name": "navigation fantasmas",
+        "pass": true
+      },
+      {
+        "name": "navigation conclusiones",
+        "pass": true
+      },
+      {
+        "name": "report defaults",
+        "pass": true
+      },
+      {
+        "name": "initial PP",
+        "pass": true
+      },
+      {
+        "name": "tie at 8",
+        "pass": true
+      },
+      {
+        "name": "HH at 10",
+        "pass": true
+      },
+      {
+        "name": "HP with epsilon 430",
+        "pass": true
+      },
+      {
+        "name": "five feasible networks",
+        "pass": true
+      },
+      {
+        "name": "exact-demand optimum 00",
+        "pass": true
+      },
+      {
+        "name": "eight exact restrictions",
+        "pass": true
+      }
+    ]
+  },
+  "presenter_1280_720": {
+    "modelo": {
+      "title": "El modelo",
+      "count": "4 de 12",
+      "total": "de 9:35",
+      "words": 128,
+      "font": 21.75,
+      "width": 858,
+      "availableWidth": 858,
+      "height": 409,
+      "availableHeight": 436,
+      "connected": true,
+      "errors": [],
+      "pass": true
+    },
+    "restricciones": {
+      "title": "Qué redes son factibles",
+      "count": "5 de 12",
+      "total": "de 9:35",
+      "words": 126,
+      "font": 23.625,
+      "width": 858,
+      "availableWidth": 858,
+      "height": 433,
+      "availableHeight": 436,
+      "connected": true,
+      "errors": [],
+      "pass": true
+    }
+  },
+  "pdf": {
+    "pages": 21,
+    "content_pages": 19,
+    "sha256": "a991bf0ff1c403f1a8e55810439d912283a700e495d81ce7ec6cc7d81433c791",
+    "topology_cost_emission_pairs_matched": 9
+  },
+  "python_tests": {
+    "passed": 155,
+    "failed": 0,
+    "seconds": 5.0
+  },
+  "delivery_html": {
+    "presenter_script": false,
+    "speaker_script_phrases": false,
+    "external_resources": false,
+    "checked_speaker_phrases": 137
+  },
+  "duration_seconds": 575,
+  "speakers_seconds": {
+    "Antonio": 280,
+    "Pablo": 295
+  }
+}

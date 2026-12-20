@@ -36,6 +36,7 @@
 
 <section id="modelo">
   <h2 data-t="modelo.titulo"></h2>
+  <p class="tipo-modelo" data-t="modelo.tipo"></p>
   <div class="caja-controles" data-controles="demanda" style="left:85px;top:640px"></div>
   <div class="momento" style="top:205px"><h3 data-t="modelo.antes"></h3><div class="f" data-f="binarias"></div><p data-t="modelo.antes_t"></p></div>
   <div class="momento" style="top:425px"><h3 data-t="modelo.despues"></h3><div class="f" data-f="continuas"></div><p data-t="modelo.despues_t"></p></div>
@@ -44,6 +45,17 @@
     <div><b data-t="modelo.emisiones"></b><span class="f" data-f="emis"></span><small data-t="modelo.fijo"></small><i>+</i><span class="f" data-f="emisOp"></span><small data-t="modelo.esperado"></small></div>
   </div>
   <p class="fuente" data-t="modelo.fuente"></p>
+</section>
+
+<section id="restricciones">
+  <h2 data-t="restricciones.titulo"></h2>
+  <div class="bloques-restricciones">
+    <div><h3 data-t="restricciones.apertura"></h3><div class="fila-formula"><span data-f="e3"></span><small>(3)</small><span data-f="e4"></span><small>(4)</small></div><p data-t="restricciones.apertura_t"></p></div>
+    <div><h3 data-t="restricciones.demanda"></h3><div class="fila-formula"><span data-f="e10"></span><small>(10)</small></div><div class="fila-formula"><span data-f="e13"></span><small>(13)</small></div><p data-t="restricciones.demanda_t"></p></div>
+    <div><h3 data-t="restricciones.capacidad"></h3><div class="fila-formula"><span data-f="e11"></span><small>(11)</small></div><div class="fila-formula"><span data-f="e14"></span><small>(14)</small></div><p data-t="restricciones.capacidad_t"></p></div>
+    <div><h3 data-t="restricciones.minimos"></h3><div class="fila-formula"><span data-f="e12"></span><small>(12)</small></div><div class="fila-formula"><span data-f="e18"></span><small>(18)</small></div><p data-t="restricciones.minimos_t"></p></div>
+  </div>
+  <p class="fuente" data-t="restricciones.fuente"></p>
 </section>
 
 <section id="tianjin">

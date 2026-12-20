@@ -4,6 +4,10 @@ Implementación computacional del ejemplo propio asociado al estudio de Irawan, 
 
 Los datos son ficticios y las unidades monetarias y de CO₂ abstractas. Se implementa el MILP de dos etapas y se ejecutan experimentos A–F del encargo. No se reproduce Tianjin ni se implementan HGA o ARIMA. El [informe de entrega](Proyecto_Final_Optimizacion_en_Redes_Entrega.pdf) está disponible en el repositorio como archivo separado del ZIP de código. El artículo original y las versiones privadas del informe no se incluyen.
 
+La presentación para exponer es la de Pablo, en [`presentacion/`](presentacion/README.md): abrir `presentacion/iniciar.bat` y pulsar P para el guion y el cronómetro. Para verla sin servidor, abrir [`presentacion/entrega/presentacion.html`](presentacion/entrega/presentacion.html). Tiene doce secciones, 9 min 35 s de guion y un bloque reforzado de objetivos y restricciones. El guion actualizado está en [`GUION_PRESENTACION.md`](GUION_PRESENTACION.md). El HTML anterior de `docs/` se conserva como material complementario.
+
+La revisión del informe frente al enunciado y su correspondencia con la presentación se documentan en [`results/revision_final_20261220.md`](results/revision_final_20261220.md).
+
 ## Ejecutar ahora en VS Code (este ordenador)
 
 Abrir esta carpeta y seleccionar una terminal PowerShell. Se preparó un Python 3.12.10 portátil en `.tools/python/`, porque `python` apuntaba a Microsoft Store y `py` no estaba instalado. Las dependencias ya están instaladas allí. Ese entorno es local, está ignorado y no se entrega:
@@ -97,7 +101,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Abrir `http://localhost:8000`. Con el entorno portátil usar `.\.tools\python\python.exe -m http.server 8000 --bind 127.0.0.1 --directory docs`. Terminar con Ctrl+C.
 
-La interfaz es una historia continua de diez escenas: problema → literatura → dos etapas → objetivos → restricciones estratégicas → operación → método/resultados del artículo → instancia propia → Pareto/elección → incertidumbre y cierre. El reparto es 0–2 min literatura/contexto, 2–7 min modelo y paper, 7–10 min aplicación propia. Ver `GUION_PRESENTACION.md` para los dos ponentes.
+Esta demo complementaria es una historia continua de diez escenas: problema → literatura → dos etapas → objetivos → restricciones estratégicas → operación → método/resultados del artículo → instancia propia → Pareto/elección → incertidumbre y cierre. La exposición actual de los dos ponentes usa las doce secciones de `presentacion/` y el reparto de `GUION_PRESENTACION.md`.
 
 Usar «Siguiente», flechas, RePág/AvPág o el selector de escenas. La barra inferior solo muestra el botón «Siguiente». «Presentar» o F solicita pantalla completa (Esc sale). Las flechas mantienen su comportamiento normal en selectores y entradas; no hay avance por temporizador. El guion y las notas de orador están separados en `GUION_PRESENTACION.md`; el HTML no contiene el botón ni notas ocultas. La página sigue siendo desplazable en pantallas bajas; las fórmulas completas y la sensibilidad están en detalles para preguntas.
 

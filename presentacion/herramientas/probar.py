@@ -165,14 +165,14 @@ def main():
         A.tecla("PageDown"); ver("AvPág en la principal", sec() == "modelo")
         B.tecla("PageUp"); ver("RePág en el presentador", sec() == "literatura")
         B.clic("#adelante"); ver("botón → del presentador", sec() == "modelo")
-        A.js("PRES.ir(11)"); time.sleep(.4); A.tecla("ArrowRight"); ver("la flecha no entra en la reserva", sec() == "conclusiones")
+        A.js("PRES.ir('conclusiones')"); time.sleep(.4); A.tecla("ArrowRight"); ver("la flecha no entra en la reserva", sec() == "conclusiones")
         A.tecla("r"); ver("R abre la reserva", sec() == "r-estrategia", sec())
         A.tecla("ArrowRight"); ver("flechas dentro de la reserva", sec() == "r-operacion")
         B.tecla("r"); ver("R vuelve a la sección de antes", sec() == "conclusiones", sec())
         B.clic("#lista-reserva button:nth-child(4)"); ver("ir a una reserva desde el presentador", sec() == "r-hga", sec()); A.tecla("r")
 
         print("\n3. Controles en los dos sentidos")
-        A.js("PRES.ir(7)"); time.sleep(1.3)
+        A.js("PRES.ir('decision')"); time.sleep(1.3)
         otro = lambda P, k: P.js(f"Number(document.querySelector('{'#controles ' if P is B else ''}[data-control={k}] input').value)")
         m = A.arrastra("#decision [data-control=lambda] input", .1, .7, lambda: otro(B, "lambda"))
         ver("slider λ en la principal, durante el arrastre", m > 8, f"presentador {m}")
@@ -184,8 +184,8 @@ def main():
         ver("el foco se quita al soltar", A.js("document.activeElement===document.body") and B.js("document.activeElement===document.body"))
         B.js("document.querySelector('#controles input').focus()"); B.tecla("ArrowRight"); ver("con el foco en un slider, la flecha no cambia de sección", sec() == "decision")
         B.js("document.activeElement.blur()")
-        for s, k, b, v in ((4, "demanda", "alta", "alta"), (6, "diseno", "HH", "HH"), (8, "regla", "corregida", "corregida"), (9, "plan", "escenarios", "escenarios"), (10, "signo", "igual", "igual")):
-            A.js(f"PRES.ir({s})"); time.sleep(1)
+        for s, k, b, v in (("modelo", "demanda", "alta", "alta"), ("instancia", "diseno", "HH", "HH"), ("minimo", "regla", "corregida", "corregida"), ("incertidumbre", "plan", "escenarios", "escenarios"), ("fantasmas", "signo", "igual", "igual")):
+            A.js(f"PRES.ir({json.dumps(s)})"); time.sleep(1)
             B.clic(f"#controles [data-control={k}] [data-v='{b}']")
             ver(f"botón {k} desde el presentador", val(k) == v and A.js(f"document.querySelector('section.activa [data-control={k}] [data-v=\"{b}\"]').getAttribute('aria-pressed')") == "true")
             ini = A.js(f"CONTROLES.LISTA['{k}'].inicio")
@@ -193,7 +193,7 @@ def main():
             ver(f"botón {k} desde la principal", B.js(f"document.querySelector('#controles [data-control={k}] [data-v=\"{ini}\"]').getAttribute('aria-pressed')") == "true")
 
         print("\n4. Recargar las dos")
-        A.js("PRES.ir(7)"); time.sleep(.4); lam = val("lambda"); antes = B.js("localStorage.getItem('puertos.crono')")
+        A.js("PRES.ir('decision')"); time.sleep(.4); lam = val("lambda"); antes = B.js("localStorage.getItem('puertos.crono')")
         B.c("Page.reload"); time.sleep(1.5); ver("el presentador se recupera", tit() == "Coste o emisiones", tit())
         ver("el cronómetro sigue", json.loads(B.js("localStorage.getItem('puertos.crono')"))["inicio"] == json.loads(antes)["inicio"])
         A.c("Page.reload"); time.sleep(1.5); ver("la principal conserva sección y controles", sec() == "decision" and val("lambda") == lam, lam)
