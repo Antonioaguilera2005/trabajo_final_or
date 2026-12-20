@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puertos secos bajo demanda incierta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='4' width='14' height='8' rx='1' fill='%230f528a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/comun.css">
+<link rel="stylesheet" href="css/principal.css">
+</head>
+<body>
+<main id="escenario">
+<svg id="red" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+
+<section id="pregunta">
+  <h1 data-t="pregunta.titulo"></h1>
+  <div class="portada"><p class="proyecto" data-t="pregunta.proyecto"></p><p data-t="pregunta.autores"></p><p class="tenue" data-t="pregunta.asignatura"></p></div>
+</section>
+
+<section id="problema">
+  <h2 data-t="problema.titulo"></h2><p class="entrada" data-t="problema.entrada"></p>
+  <div class="columna" style="left:120px"><b data-t="problema.ciudades"></b><span data-t="problema.ciudades_t"></span></div>
+  <div class="columna" style="left:610px"><b data-t="problema.fdp"></b><span data-t="problema.fdp_t"></span></div>
+  <div class="columna" style="left:975px"><b data-t="problema.hdp"></b><span data-t="problema.hdp_t"></span></div>
+  <div class="columna" style="left:1310px"><b data-t="problema.puerto"></b><span data-t="problema.puerto_t"></span></div>
+  <p class="fuente" data-t="problema.fuente"></p>
+</section>
+
+<section id="literatura">
+  <h2 data-t="literatura.titulo"></h2>
+  <div class="linea" style="top:248px"><b data-t="literatura.hubs"></b><span data-t="literatura.hubs_t"></span></div>
+  <div class="linea" style="top:458px"><b data-t="literatura.secos"></b><span data-t="literatura.secos_t"></span></div>
+  <div class="linea" style="top:668px"><b data-t="literatura.incertidumbre"></b><span data-t="literatura.incertidumbre_t"></span></div>
+  <p class="fuente" data-t="literatura.fuente"></p>
+</section>
+
+<section id="modelo">
+  <h2 data-t="modelo.titulo"></h2>
+  <div class="caja-controles" data-controles="demanda" style="left:85px;top:640px"></div>
+  <div class="momento" style="top:205px"><h3 data-t="modelo.antes"></h3><div class="f" data-f="binarias"></div><p data-t="modelo.antes_t"></p></div>
+  <div class="momento" style="top:425px"><h3 data-t="modelo.despues"></h3><div class="f" data-f="continuas"></div><p data-t="modelo.despues_t"></p></div>
+  <div class="objetivos">
+    <div><b data-t="modelo.coste"></b><span class="f" data-f="coste"></span><small data-t="modelo.fijo"></small><i>+</i><span class="f" data-f="costeOp"></span><small data-t="modelo.esperado"></small></div>
+    <div><b data-t="modelo.emisiones"></b><span class="f" data-f="emis"></span><small data-t="modelo.fijo"></small><i>+</i><span class="f" data-f="emisOp"></span><small data-t="modelo.esperado"></small></div>
+  </div>
+  <p class="fuente" data-t="modelo.fuente"></p>
+</section>
+
+<section id="tianjin">
+  <h2 data-t="tianjin.titulo"></h2>
+  <span class="rotulo" style="left:90px;top:205px" data-t="tianjin.grupo"></span>
+  <div class="lado" style="left:1010px;top:215px;width:510px">
+    <p class="cifra">0,82<small> %</small></p><p class="lee" data-t="tianjin.cifra_t"></p>
+    <table class="datos"><tbody>
+      <tr><td><b data-t="tianjin.det"></b><span data-t="tianjin.det_t"></span></td><td data-t="tianjin.det_v"></td></tr>
+      <tr class="fuerte"><td><b data-t="tianjin.sto"></b><span data-t="tianjin.sto_t"></span></td><td data-t="tianjin.sto_v"></td></tr>
+    </tbody></table>
+    <p class="nota" data-t="tianjin.metodo"></p>
+  </div>
+  <p class="fuente" data-t="tianjin.fuente"></p>
+</section>
+
+<section id="instancia">
+  <h2 data-t="instancia.titulo"></h2>
+  <div class="lado" style="left:1085px;top:205px;width:435px">
+    <p class="lee" data-t="instancia.matriz"></p>
+    <div data-controles="diseno"></div>
+    <div class="pareja"><p><strong id="i-fc"></strong><span data-t="instancia.coste"></span></p><p><strong id="i-fe"></strong><span data-t="instancia.emisiones"></span></p></div>
+  </div>
+  <p class="fuente" data-t="instancia.fuente"></p>
+</section>
+
+<section id="decision">
+  <h2 data-t="decision.titulo"></h2>
+  <svg id="plano" viewBox="0 0 920 620" role="img" aria-label="Coste y emisiones de las redes PP, PH, HP y HH"></svg>
+  <div class="lado" style="left:1085px;top:205px;width:435px">
+    <div data-controles="lambda eps"></div>
+    <p class="elige"><span id="d-rotulo"></span><strong id="d-red"></strong><em id="d-dato"></em></p>
+    <p class="nota" id="d-nota"></p>
+  </div>
+  <p class="fuente" data-t="decision.fuente"></p>
+</section>
+
+<section id="minimo">
+  <h2 data-t="minimo.titulo"></h2>
+  <p class="pide" data-t="minimo.pide"></p>
+  <div class="ecuacion" data-regla="publicada" style="left:80px"><h3 data-t="minimo.publicada"></h3><div class="f" data-f="publicada"></div><div class="prueba"><span class="f" data-f="pubNum"></span><b data-t="minimo.cumple"></b></div></div>
+  <div class="ecuacion" data-regla="corregida" style="left:460px"><h3 data-t="minimo.corregida"></h3><div class="f" data-f="corregida"></div><div class="prueba"><span class="f" data-f="corNum"></span><b data-t="minimo.nocumple"></b></div></div>
+  <div class="lado" style="left:960px;top:255px;width:560px">
+    <div class="caja-fija" data-controles="regla"></div>
+    <div id="m-matriz" class="tabla-redes"></div>
+    <div class="pareja"><p><strong id="m-n"></strong><span data-t="minimo.redes"></span></p><p><strong id="m-frente"></strong><span data-t="minimo.frente"></span></p></div>
+  </div>
+  <p class="fuente" data-t="minimo.fuente"></p>
+</section>
+
+<section id="incertidumbre">
+  <h2 data-t="incertidumbre.titulo"></h2>
+  <div class="lado" style="left:1085px;top:205px;width:435px">
+    <div data-controles="plan escenario" class="doble"></div>
+    <table class="datos costes" id="u-tabla"></table>
+    <p class="lee" data-t="incertidumbre.lectura"></p>
+  </div>
+  <p class="fuente" data-t="incertidumbre.fuente"></p>
+</section>
+
+<section id="fantasmas">
+  <h2 data-t="fantasmas.titulo"></h2>
+  <div class="lado" style="left:1085px;top:205px;width:435px">
+    <div data-controles="signo"></div>
+    <div class="f grande" id="g-ec"></div>
+    <p class="lee" id="g-texto"></p>
+    <div class="pareja tres"><p><strong id="g-red"></strong><span data-t="fantasmas.optimo"></span></p><p><strong id="g-fc"></strong><span data-t="fantasmas.coste"></span></p><p><strong id="g-n"></strong><span data-t="fantasmas.sobran"></span></p></div>
+  </div>
+  <p class="fuente" data-t="fantasmas.fuente"></p>
+</section>
+
+<section id="conclusiones">
+  <h1 class="medio" data-t="conclusiones.titulo"></h1>
+  <div class="ideas">
+    <p><b data-t="conclusiones.uno"></b> <span data-t="conclusiones.uno_t"></span></p>
+    <p><b data-t="conclusiones.dos"></b> <span data-t="conclusiones.dos_t"></span></p>
+    <p><b data-t="conclusiones.tres"></b> <span data-t="conclusiones.tres_t"></span></p>
+  </div>
+  <p class="fuente" data-t="conclusiones.limites"></p>
+</section>
+
+<!-- RESERVA -->
+<section id="r-estrategia" class="reserva"><h2 data-t="r-estrategia.titulo"></h2>
+  <div class="formulas una"><div data-f="e0"></div><div data-f="e28" data-n="(28)"></div><div data-f="e29" data-n="(29)"></div><div data-f="e30" data-n="(30)"></div><div data-f="e31" data-n="(31)"></div></div>
+  <div class="formulas cuatro"><div data-f="e2" data-n="(2)"></div><div data-f="e3" data-n="(3)"></div><div data-f="e4" data-n="(4)"></div><div data-f="e5" data-n="(5)"></div></div>
+  <p class="fuente" data-t="r-estrategia.fuente"></p></section>
+<section id="r-operacion" class="reserva"><h2 data-t="r-operacion.titulo"></h2><div class="lista-ec" id="ro-lista"></div><p class="fuente" data-t="r-operacion.fuente"></p></section>
+<section id="r-sensibilidad" class="reserva"><h2 data-t="r-sensibilidad.titulo"></h2><p class="entrada" data-t="r-sensibilidad.entrada"></p><table class="amplia" id="rs-tabla"></table><p class="lectura" data-t="r-sensibilidad.lectura"></p><p class="fuente" data-t="r-sensibilidad.fuente"></p></section>
+<section id="r-hga" class="reserva"><h2 data-t="r-hga.titulo"></h2>
+  <table class="amplia"><thead><tr><th data-t="r-hga.poblacion"></th><th data-t="r-hga.hga"></th><th data-t="r-hga.nsga"></th><th data-t="r-hga.gana"></th></tr></thead>
+  <tbody><tr><td>20</td><td>0,0397</td><td class="mejor">0,0251</td><td>4 de 8</td></tr><tr><td>30</td><td class="mejor">0,0183</td><td>0,0393</td><td>6 de 8</td></tr><tr><td>40</td><td class="mejor">0,0039</td><td>0,0643</td><td>8 de 8</td></tr></tbody></table>
+  <p class="lectura" data-t="r-hga.lectura"></p><p class="fuente" data-t="r-hga.fuente"></p></section>
+<section id="r-conexiones" class="reserva"><h2 data-t="r-conexiones.titulo"></h2>
+  <table class="amplia"><thead><tr><th data-t="r-conexiones.red"></th><th data-t="r-conexiones.dos"></th><th data-t="r-conexiones.media"></th><th data-t="r-conexiones.co2"></th></tr></thead>
+  <tbody><tr><td>PH</td><td class="mejor">940</td><td class="mejor">940</td><td>435</td></tr><tr><td>HP</td><td>945</td><td class="mejor">940</td><td>430</td></tr><tr><td>HH</td><td>980</td><td>980</td><td class="mejor">410</td></tr></tbody></table>
+  <p class="lectura" data-t="r-conexiones.lectura"></p><p class="fuente" data-t="r-conexiones.fuente"></p></section>
+<section id="r-indicadores" class="reserva"><h2 data-t="r-indicadores.titulo"></h2><table class="amplia" id="ri-tabla"></table><p class="lectura" data-t="r-indicadores.lectura"></p><p class="fuente" data-t="r-indicadores.fuente"></p></section>
+<section id="r-referencias" class="reserva"><h2 data-t="r-referencias.titulo"></h2><ul id="rr-lista"></ul><p class="fuente" data-t="r-referencias.fuente"></p></section>
+
+<p id="numero" aria-hidden="true"></p>
+</main>
+<script src="js/textos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/formulas.js"></script>
+<script src="js/controles.js"></script>
+<script src="js/red.js"></script>
+<script src="js/escenas.js"></script>
+<script src="js/principal.js"></script>
+<script src="js/enlace.js"></script>
+</body>
+</html>

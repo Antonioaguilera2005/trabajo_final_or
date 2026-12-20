@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRESENTADOR · Puertos secos</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comun.css">
+<link rel="stylesheet" href="css/presentador.css">
+</head>
+<body>
+<header>
+  <div class="tiempo"><span>Total</span><strong id="total">0:00</strong><small id="meta-total"></small></div>
+  <div class="tiempo"><span>Esta sección</span><strong id="parcial">0:00</strong><small id="meta-parcial"></small></div>
+  <p id="ritmo" role="status"></p>
+  <div class="acciones"><button id="crono" type="button">Empezar (T)</button><button id="cero" type="button">Poner a cero</button></div>
+</header>
+<main>
+  <article>
+    <div class="cabeza"><span id="quien"></span><h1 id="titulo"></h1><span id="cuenta"></span></div>
+    <div id="caja"><div id="guion"></div></div>
+  </article>
+  <aside>
+    <div class="despues"><span>Siguiente</span><strong id="siguiente"></strong></div>
+    <div class="pasos"><button id="atras" type="button" aria-label="Sección anterior">←</button><button id="adelante" type="button" aria-label="Sección siguiente">→</button></div>
+    <div id="controles"></div>
+    <details id="reserva"><summary>Reserva para preguntas (R)</summary><div id="lista-reserva"></div></details>
+    <div class="abajo"><button id="volver" type="button">Volver a la presentación (P)</button><button id="reinicia" type="button">Restablecer controles</button></div>
+  </aside>
+</main>
+<p id="aviso" role="alert" hidden>No encuentro la presentación. Pulsa P para abrirla.</p>
+<script src="js/textos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/guion.js"></script>
+<script src="js/controles.js"></script>
+<script src="js/presentador.js"></script>
+</body>
+</html>

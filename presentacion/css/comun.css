@@ -1,0 +1,40 @@
+@font-face { font-family: Barlow; src: url(../fuentes/barlow-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: Barlow; src: url(../fuentes/barlow-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: Barlow; src: url(../fuentes/barlow-600.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: Barlow; src: url(../fuentes/barlow-700.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "STIX Two Math"; src: url(../fuentes/stix-math.woff2) format("woff2"); }
+:root { --tinta: #17202a; --gris: #566270; --linea: #d3dae0; --suave: #eef2f5; --tren: #0f528a; --camion: #c94b14; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font-family: Barlow, "Segoe UI", sans-serif; color: var(--tinta); background: #fff; }
+math { font-family: "STIX Two Math", "Cambria Math", math; }
+:focus-visible { outline: 3px solid var(--tren); outline-offset: 3px; }
+
+/* controles: iguales en las dos ventanas */
+button { font: 500 1em Barlow, "Segoe UI", sans-serif; color: var(--tinta); background: #fff; border: 1.5px solid #9aa6b1; border-radius: 6px; padding: .48em .9em; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+button:hover { background: var(--suave); }
+button:disabled { opacity: .35; cursor: default; }
+button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.c-opciones { display: flex; }
+.c-opciones button { flex: 1; border-radius: 0; margin-left: -1.5px; position: relative; }
+.c-opciones button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.c-opciones button:last-child { border-radius: 0 6px 6px 0; }
+.c-opciones button[aria-pressed="true"] { z-index: 1; }
+.c-rango { padding: .2em 0 .9em; color: var(--gris); transition: color .2s; }
+.c-rango.activo { color: var(--tinta); }
+.c-rango label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 500; }
+.c-rango output { font-size: 1.5em; font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type="range"] { appearance: none; width: 100%; height: 1.5em; background: none; cursor: pointer; --p: 0%; --c: #9aa6b1; }
+.activo input[type="range"] { --c: var(--tinta); }
+input[type="range"]::-webkit-slider-runnable-track { height: .3em; border-radius: 1em; background: linear-gradient(90deg, var(--c) var(--p), var(--linea) var(--p)); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.7em; height: 1em; margin-top: -.35em; border-radius: .2em; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--c); }
+.matriz { display: grid; grid-template-columns: 4.4em repeat(3, 1fr); gap: .35em; align-items: stretch; }
+.matriz .cab { font-size: .8em; color: var(--gris); text-align: center; align-self: end; line-height: 1.1; padding-bottom: .2em; }
+.matriz .cab.fila { text-align: left; align-self: center; padding: 0; }
+.celda { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 .4em; padding: .4em .5em; border: 1.5px solid var(--linea); border-radius: 6px; background: #fff; text-align: left; line-height: 1.15; }
+.celda b { font-weight: 600; font-size: 1.05em; }
+.celda small { grid-column: 1 / -1; font-size: .78em; color: var(--gris); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.icono { width: 100%; max-width: 3.6em; justify-self: end; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.icono rect { fill: #fff; stroke: #aab4be; stroke-width: 1.6; } .icono rect.on { fill: currentColor; stroke: currentColor; }
+button.celda[aria-pressed="true"] small { color: #cfd8e0; }
+button.celda[aria-pressed="true"] .icono rect:not(.on) { fill: var(--tinta); }
